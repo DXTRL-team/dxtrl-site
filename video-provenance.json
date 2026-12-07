@@ -242,13 +242,13 @@
       "review": "All four scenes and the assembled sequence were reviewed at multiple frames; delivery > home listening > inspection > user cleaning order confirmed."
     },
     {
-      "name": "hero-dealer-operations-20261207",
+      "name": "hero-shared-mobility-20261207",
       "generatedDate": "2026-12-07",
-      "file": "src/assets/video/hero-dealer-operations-20261207.mp4",
-      "sha256": "4e0f3f3e4959e51f5db84bec642ccabdf4f0c98384761db6dea1bb498ca7e870",
-      "poster": "src/assets/video/hero-poster.jpg",
-      "posterSha256": "c99c0cd7aa363f6e821f0bbcde2874cb737e854ad33b9274110ff2c908c08e79",
-      "durationSeconds": 15.875,
+      "file": "src/assets/video/hero-shared-mobility-20261207.mp4",
+      "sha256": "7a93c5eb8ce3127801b87796bd610d1ed858d03af4859b291bc6210be26992a0",
+      "poster": "src/assets/video/hero-shared-mobility-20261207-poster.jpg",
+      "posterSha256": "85261660dd6769cb95b0aa6aa4cc4ae1d7045d86e75744ac29381aa0b203c7b4",
+      "durationSeconds": 18.25,
       "dimensions": [
         1280,
         720
@@ -257,20 +257,22 @@
       "webEncoding": "H.264, yuv420p, 24 fps, no audio, faststart",
       "sources": [
         {
+          "source": "Original visual art with two independently animated shared autonomous shuttle layers, matched wet-road reflections, and separate driving paths"
+        },
+        {
+          "taskId": "940079e5-0376-41ec-ab2a-7f111174ff56",
+          "use": "Station forecourt: travelers walk to the waiting shuttle, and its passenger door opens."
+        },
+        {
           "taskId": "7f86bdc2-a248-4d03-bfe0-6410688cfde5",
           "use": "Original hero image to dealer dispatch, robotic inspection and charging; showroom customer scene omitted."
         },
         {
           "taskId": "ef4d4171-1aa8-4e80-8b4d-018c7f1f1fec",
           "use": "Airport and commercial facility public pickup scenes only."
-        },
-        {
-          "source": "Original generated station forecourt still, animated camera move",
-          "sha256": "839f50035cfafb6a9ecc65743d331086d72e1a9d3ee1fa1a570a24f82b639238",
-          "use": "Exterior public road pickup bay, not train platform."
         }
       ],
-      "presentation": "Concept only; not an announcement of commercial service, partner participation, or deployment locations."
+      "presentation": "Concept only; no commercial launch, manufacturer endorsement, or location commitment."
     }
   ]
 }
