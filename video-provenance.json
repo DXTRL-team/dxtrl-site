@@ -242,13 +242,13 @@
       "review": "All four scenes and the assembled sequence were reviewed at multiple frames; delivery > home listening > inspection > user cleaning order confirmed."
     },
     {
-      "name": "hero-shikoku-mobility-20261207-v4",
+      "name": "hero-shikoku-mobility-20261207-v5",
       "generatedDate": "2026-12-07",
-      "file": "src/assets/video/hero-shikoku-mobility-20261207-v4.mp4",
-      "sha256": "3d3bf5a9d5519d644b4a0094543e75dff62185d8ae7f7154cf3d9cc47d2ead68",
-      "poster": "src/assets/video/hero-shikoku-mobility-20261207-v4-poster.jpg",
-      "posterSha256": "06ef783cb769a441e44bed12277b7815abf14e832ace5891e61c7e070069c294",
-      "durationSeconds": 20.0,
+      "file": "src/assets/video/hero-shikoku-mobility-20261207-v5.mp4",
+      "sha256": "7f5eec209b8403d78bda6205495227bb8716520f0b83c59d6dbc23aea11be53f",
+      "poster": "src/assets/video/hero-shikoku-mobility-20261207-v5-poster.jpg",
+      "posterSha256": "973d3b55072bfc30c5c989800378039240b6f6357d2dbe52b4395c87d085afb4",
+      "durationSeconds": 23.166667,
       "dimensions": [
         1280,
         720
@@ -257,8 +257,8 @@
       "webEncoding": "H.264, yuv420p, 24 fps, silent, faststart",
       "sources": [
         {
-          "generationId": "sFGVfBYZUvIZEvlWFpS5",
-          "use": "Rebuilt opening: forward-moving shared shuttle and a compact signed dealership. Following three scenes retained, confirmed identical decoded frames."
+          "generationId": "LBBVzDobL1pNTEe5bAgE",
+          "use": "New opening: shared electric shuttle in a regional Shikoku city and passengers at a curbside stop. Following three shots preserved frame-for-frame."
         },
         {
           "generationId": "KuizI4A0500ETwlSzsU8",
