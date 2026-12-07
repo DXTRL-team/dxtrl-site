@@ -242,34 +242,35 @@
       "review": "All four scenes and the assembled sequence were reviewed at multiple frames; delivery > home listening > inspection > user cleaning order confirmed."
     },
     {
-      "name": "hero-shared-mobility-20261207",
+      "name": "hero-shikoku-mobility-20261207",
       "generatedDate": "2026-12-07",
-      "file": "src/assets/video/hero-shared-mobility-20261207.mp4",
-      "sha256": "7a93c5eb8ce3127801b87796bd610d1ed858d03af4859b291bc6210be26992a0",
-      "poster": "src/assets/video/hero-shared-mobility-20261207-poster.jpg",
-      "posterSha256": "85261660dd6769cb95b0aa6aa4cc4ae1d7045d86e75744ac29381aa0b203c7b4",
-      "durationSeconds": 18.25,
+      "file": "src/assets/video/hero-shikoku-mobility-20261207.mp4",
+      "sha256": "51a7b2a065534351d768552fc1e3df46bf759c6fd65f58e9cbb2485391eafd87",
+      "poster": "src/assets/video/hero-shikoku-mobility-20261207-poster.jpg",
+      "posterSha256": "33615528422bc656e084fdd52dd3d8e48e53db6625843b1cdfb2784e69080919",
+      "durationSeconds": 20.041668,
       "dimensions": [
         1280,
         720
       ],
       "hasAudio": false,
-      "webEncoding": "H.264, yuv420p, 24 fps, no audio, faststart",
+      "webEncoding": "H.264, yuv420p, 24 fps, silent, faststart",
       "sources": [
         {
-          "source": "Original visual art with two independently animated shared autonomous shuttle layers, matched wet-road reflections, and separate driving paths"
+          "generationId": "tArDD6nqQnHD8Fq5BGg4",
+          "use": "All-new original opening: coastal dealer depot and two moving shared autonomous shuttles."
         },
         {
-          "taskId": "940079e5-0376-41ec-ab2a-7f111174ff56",
-          "use": "Station forecourt: travelers walk to the waiting shuttle, and its passenger door opens."
+          "generationId": "KuizI4A0500ETwlSzsU8",
+          "use": "New station plaza shot interpreting the user’s Shikoku MaaS reference: rail platform, bicycles, accessible mobility and camper bay. Reference design only, not a pasted or animated still."
         },
         {
-          "taskId": "7f86bdc2-a248-4d03-bfe0-6410688cfde5",
-          "use": "Original hero image to dealer dispatch, robotic inspection and charging; showroom customer scene omitted."
+          "generationId": "WiPcqx8ksu9SX7QVOUg4",
+          "use": "All-new airport / commercial concourse with a curbside passenger pickup."
         },
         {
-          "taskId": "ef4d4171-1aa8-4e80-8b4d-018c7f1f1fec",
-          "use": "Airport and commercial facility public pickup scenes only."
+          "generationId": "WtEATyJaVE86GnUFQyhX",
+          "use": "All-new operations depot, robot inspection and charging."
         }
       ],
       "presentation": "Concept only; no commercial launch, manufacturer endorsement, or location commitment."
