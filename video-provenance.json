@@ -242,13 +242,13 @@
       "review": "All four scenes and the assembled sequence were reviewed at multiple frames; delivery > home listening > inspection > user cleaning order confirmed."
     },
     {
-      "name": "hero-shikoku-mobility-20261207-v7",
+      "name": "hero-shikoku-mobility-20261207-v8",
       "generatedDate": "2026-12-07",
-      "file": "src/assets/video/hero-shikoku-mobility-20261207-v7.mp4",
-      "sha256": "0ce7282211e8047139bfd213c7633cd8cb9b5b338f6f1a89a3eb9d69ed6f32f8",
-      "poster": "src/assets/video/hero-shikoku-mobility-20261207-v7-poster.jpg",
-      "posterSha256": "349de235a0bdac34e8c9fdf539775f1264c233db07df73af3aab4471dc273a69",
-      "durationSeconds": 24.416667,
+      "file": "src/assets/video/hero-shikoku-mobility-20261207-v8.mp4",
+      "sha256": "90f0059de00b90fa5f5e619269143788e6428c98d2c11f43785eb4fa9a9411ef",
+      "poster": "src/assets/video/hero-shikoku-mobility-20261207-v8-poster.jpg",
+      "posterSha256": "5fd7f22685a1dbbea83eb687333c048c063bfe3eee7dc28dfc672a9bd6770527",
+      "durationSeconds": 24.5,
       "dimensions": [
         1280,
         720
@@ -257,8 +257,8 @@
       "webEncoding": "H.264, yuv420p, 24 fps, silent, faststart",
       "sources": [
         {
-          "generationId": "rnucMH8oLawBv1q6ktjR + JEjNmFTqg6FYDWZkWEa4 + kwbZJAqbwcukewZWjaUl",
-          "use": "New aerial footage with two moving shuttle buses, plus ground-level alighting and boarding with identifying signage removed. Following three shots preserved frame-for-frame."
+          "generationId": "Runway Gen-4.5 bb50d642-faa9-4070-9411-6493df6f7aab + 910b2658-daa7-4318-97ee-650f80f3802c",
+          "use": "New image-anchored Runway footage: two unbranded short electric pods move alongside a regional station; ground-level boarding follows. Following three shots preserved frame-for-frame."
         },
         {
           "generationId": "KuizI4A0500ETwlSzsU8",
