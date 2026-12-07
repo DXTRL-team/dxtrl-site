@@ -240,6 +240,40 @@
         }
       ],
       "review": "All four scenes and the assembled sequence were reviewed at multiple frames; delivery > home listening > inspection > user cleaning order confirmed."
+    },
+    {
+      "name": "hero-shikoku-mobility-20261207-v8",
+      "generatedDate": "2026-12-07",
+      "file": "src/assets/video/hero-shikoku-mobility-20261207-v8.mp4",
+      "sha256": "90f0059de00b90fa5f5e619269143788e6428c98d2c11f43785eb4fa9a9411ef",
+      "poster": "src/assets/video/hero-shikoku-mobility-20261207-v8-poster.jpg",
+      "posterSha256": "5fd7f22685a1dbbea83eb687333c048c063bfe3eee7dc28dfc672a9bd6770527",
+      "durationSeconds": 24.5,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "hasAudio": false,
+      "webEncoding": "H.264, yuv420p, 24 fps, silent, faststart",
+      "sources": [
+        {
+          "generationId": "Runway Gen-4.5 bb50d642-faa9-4070-9411-6493df6f7aab + 910b2658-daa7-4318-97ee-650f80f3802c",
+          "use": "New image-anchored Runway footage: two unbranded short electric pods move alongside a regional station; ground-level boarding follows. Following three shots preserved frame-for-frame."
+        },
+        {
+          "generationId": "KuizI4A0500ETwlSzsU8",
+          "use": "New station plaza shot interpreting the user’s Shikoku MaaS reference: rail platform, bicycles, accessible mobility and camper bay. Reference design only, not a pasted or animated still."
+        },
+        {
+          "generationId": "WiPcqx8ksu9SX7QVOUg4",
+          "use": "All-new airport / commercial concourse with a curbside passenger pickup."
+        },
+        {
+          "generationId": "WtEATyJaVE86GnUFQyhX",
+          "use": "All-new operations depot, robot inspection and charging."
+        }
+      ],
+      "presentation": "Concept only; no commercial launch, manufacturer endorsement, or location commitment."
     }
   ]
 }
