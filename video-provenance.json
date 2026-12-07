@@ -274,6 +274,33 @@
         }
       ],
       "presentation": "Concept only; no commercial launch, manufacturer endorsement, or location commitment."
+    },
+    {
+      "name": "hero-shikoku-mobility-20261207-v9",
+      "generatedDate": "2026-12-07",
+      "file": "src/assets/video/hero-shikoku-mobility-20261207-v9.mp4",
+      "sha256": "b8b8969ae233070d695340eea38150a0c8874b907221ac2a0b7b5bab7f882b2e",
+      "poster": "src/assets/video/hero-shikoku-mobility-20261207-v8-poster.jpg",
+      "posterSha256": "5fd7f22685a1dbbea83eb687333c048c063bfe3eee7dc28dfc672a9bd6770527",
+      "durationSeconds": 28.75,
+      "dimensions": [
+        1280,
+        720
+      ],
+      "hasAudio": false,
+      "webEncoding": "H.264, yuv420p, 24 fps, silent, faststart",
+      "sources": [
+        {
+          "file": "src/assets/video/hero-shikoku-mobility-20261207-v8.mp4",
+          "use": "Previously published station, airport and operations-depot footage, preserved frame-for-frame."
+        },
+        {
+          "file": "src/assets/video/mall.mp4",
+          "use": "Existing commercial-facility entrance and vehicle departure, 4.25 seconds inserted at 19.167 seconds."
+        }
+      ],
+      "presentation": "Concept only; no commercial launch, manufacturer endorsement, or location commitment.",
+      "review": "Approved edit: original 590 frames are unchanged, with a separate commercial-facility shot added; web encoding optimized for delivery."
     }
   ]
 }
