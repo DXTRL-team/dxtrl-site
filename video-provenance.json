@@ -242,13 +242,13 @@
       "review": "All four scenes and the assembled sequence were reviewed at multiple frames; delivery > home listening > inspection > user cleaning order confirmed."
     },
     {
-      "name": "hero-shikoku-mobility-20261207",
+      "name": "hero-shikoku-mobility-20261207-v4",
       "generatedDate": "2026-12-07",
-      "file": "src/assets/video/hero-shikoku-mobility-20261207.mp4",
-      "sha256": "51a7b2a065534351d768552fc1e3df46bf759c6fd65f58e9cbb2485391eafd87",
-      "poster": "src/assets/video/hero-shikoku-mobility-20261207-poster.jpg",
-      "posterSha256": "33615528422bc656e084fdd52dd3d8e48e53db6625843b1cdfb2784e69080919",
-      "durationSeconds": 20.041668,
+      "file": "src/assets/video/hero-shikoku-mobility-20261207-v4.mp4",
+      "sha256": "3d3bf5a9d5519d644b4a0094543e75dff62185d8ae7f7154cf3d9cc47d2ead68",
+      "poster": "src/assets/video/hero-shikoku-mobility-20261207-v4-poster.jpg",
+      "posterSha256": "06ef783cb769a441e44bed12277b7815abf14e832ace5891e61c7e070069c294",
+      "durationSeconds": 20.0,
       "dimensions": [
         1280,
         720
@@ -257,8 +257,8 @@
       "webEncoding": "H.264, yuv420p, 24 fps, silent, faststart",
       "sources": [
         {
-          "generationId": "tArDD6nqQnHD8Fq5BGg4",
-          "use": "All-new original opening: coastal dealer depot and two moving shared autonomous shuttles."
+          "generationId": "sFGVfBYZUvIZEvlWFpS5",
+          "use": "Rebuilt opening: forward-moving shared shuttle and a compact signed dealership. Following three scenes retained, confirmed identical decoded frames."
         },
         {
           "generationId": "KuizI4A0500ETwlSzsU8",
