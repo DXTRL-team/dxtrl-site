@@ -242,13 +242,13 @@
       "review": "All four scenes and the assembled sequence were reviewed at multiple frames; delivery > home listening > inspection > user cleaning order confirmed."
     },
     {
-      "name": "hero-shikoku-mobility-20261207-v6",
+      "name": "hero-shikoku-mobility-20261207-v7",
       "generatedDate": "2026-12-07",
-      "file": "src/assets/video/hero-shikoku-mobility-20261207-v6.mp4",
-      "sha256": "fbbb9b7e754f068e1e9be1bb206df5fc9ae5be8e6625f069cdc695c3f1da4f80",
-      "poster": "src/assets/video/hero-shikoku-mobility-20261207-v6-poster.jpg",
-      "posterSha256": "aea384967ce299902b4ce5da50b81a737fd58540df3748baf1c33d6b327d5fdd",
-      "durationSeconds": 24.125,
+      "file": "src/assets/video/hero-shikoku-mobility-20261207-v7.mp4",
+      "sha256": "0ce7282211e8047139bfd213c7633cd8cb9b5b338f6f1a89a3eb9d69ed6f32f8",
+      "poster": "src/assets/video/hero-shikoku-mobility-20261207-v7-poster.jpg",
+      "posterSha256": "349de235a0bdac34e8c9fdf539775f1264c233db07df73af3aab4471dc273a69",
+      "durationSeconds": 24.416667,
       "dimensions": [
         1280,
         720
@@ -257,12 +257,8 @@
       "webEncoding": "H.264, yuv420p, 24 fps, silent, faststart",
       "sources": [
         {
-          "generationId": "JEjNmFTqg6FYDWZkWEa4 + kwbZJAqbwcukewZWjaUl",
-          "use": "New opening: Toyota e-Palette and passengers at JR Zentsuji Station, using the Toyota official vehicle photo and Zentsuji City official station photograph as visual references. This is fictional and not documentary footage. Following three shots preserved frame-for-frame.",
-          "referenceUrls": [
-            "https://toyota.jp/e-palette/",
-            "https://www.city.zentsuji.kagawa.jp/soshiki/50/digi-m-culture-detail-044-index.html"
-          ]
+          "generationId": "rnucMH8oLawBv1q6ktjR + JEjNmFTqg6FYDWZkWEa4 + kwbZJAqbwcukewZWjaUl",
+          "use": "New aerial footage with two moving shuttle buses, plus ground-level alighting and boarding with identifying signage removed. Following three shots preserved frame-for-frame."
         },
         {
           "generationId": "KuizI4A0500ETwlSzsU8",
