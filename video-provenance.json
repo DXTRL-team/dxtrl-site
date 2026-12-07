@@ -242,13 +242,13 @@
       "review": "All four scenes and the assembled sequence were reviewed at multiple frames; delivery > home listening > inspection > user cleaning order confirmed."
     },
     {
-      "name": "hero-shikoku-mobility-20261207-v5",
+      "name": "hero-shikoku-mobility-20261207-v6",
       "generatedDate": "2026-12-07",
-      "file": "src/assets/video/hero-shikoku-mobility-20261207-v5.mp4",
-      "sha256": "7f5eec209b8403d78bda6205495227bb8716520f0b83c59d6dbc23aea11be53f",
-      "poster": "src/assets/video/hero-shikoku-mobility-20261207-v5-poster.jpg",
-      "posterSha256": "973d3b55072bfc30c5c989800378039240b6f6357d2dbe52b4395c87d085afb4",
-      "durationSeconds": 23.166667,
+      "file": "src/assets/video/hero-shikoku-mobility-20261207-v6.mp4",
+      "sha256": "fbbb9b7e754f068e1e9be1bb206df5fc9ae5be8e6625f069cdc695c3f1da4f80",
+      "poster": "src/assets/video/hero-shikoku-mobility-20261207-v6-poster.jpg",
+      "posterSha256": "aea384967ce299902b4ce5da50b81a737fd58540df3748baf1c33d6b327d5fdd",
+      "durationSeconds": 24.125,
       "dimensions": [
         1280,
         720
@@ -257,8 +257,12 @@
       "webEncoding": "H.264, yuv420p, 24 fps, silent, faststart",
       "sources": [
         {
-          "generationId": "LBBVzDobL1pNTEe5bAgE",
-          "use": "New opening: shared electric shuttle in a regional Shikoku city and passengers at a curbside stop. Following three shots preserved frame-for-frame."
+          "generationId": "JEjNmFTqg6FYDWZkWEa4 + kwbZJAqbwcukewZWjaUl",
+          "use": "New opening: Toyota e-Palette and passengers at JR Zentsuji Station, using the Toyota official vehicle photo and Zentsuji City official station photograph as visual references. This is fictional and not documentary footage. Following three shots preserved frame-for-frame.",
+          "referenceUrls": [
+            "https://toyota.jp/e-palette/",
+            "https://www.city.zentsuji.kagawa.jp/soshiki/50/digi-m-culture-detail-044-index.html"
+          ]
         },
         {
           "generationId": "KuizI4A0500ETwlSzsU8",
