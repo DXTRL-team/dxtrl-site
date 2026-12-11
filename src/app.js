@@ -360,10 +360,10 @@
       };
       const timer = setTimeout(fail, 7000);
       function execute() {
-        const captcha = window.grecaptcha;
-        if (!captcha?.ready || !captcha?.execute) { fail(); return; }
-        captcha.ready(() => Promise.resolve()
-          .then(() => captcha.execute(siteKey, { action: 'contact' }))
+        // api.js defines grecaptcha.ready first; execute only exists once ready() fires.
+        if (typeof window.grecaptcha?.ready !== 'function') { fail(); return; }
+        window.grecaptcha.ready(() => Promise.resolve()
+          .then(() => window.grecaptcha.execute(siteKey, { action: 'contact' }))
           .then(token => {
             if (!token) { fail(); return; }
             clearTimeout(timer);
