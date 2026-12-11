@@ -349,6 +349,36 @@
   }
 
   const contactForm = document.getElementById('contact-form');
+  function getContactToken(siteKey) {
+    return new Promise((resolve, reject) => {
+      const unavailable = '送信の確認ができませんでした。時間を置いて再度お試しいただくか、お電話でお問い合わせください。';
+      let script;
+      const fail = () => {
+        clearTimeout(timer);
+        script?.remove();
+        reject(new Error(unavailable));
+      };
+      const timer = setTimeout(fail, 7000);
+      function execute() {
+        const captcha = window.grecaptcha;
+        if (!captcha?.ready || !captcha?.execute) { fail(); return; }
+        captcha.ready(() => Promise.resolve()
+          .then(() => captcha.execute(siteKey, { action: 'contact' }))
+          .then(token => {
+            if (!token) { fail(); return; }
+            clearTimeout(timer);
+            resolve(token);
+          }, fail));
+      }
+      if (window.grecaptcha?.execute) { execute(); return; }
+      script = document.createElement('script');
+      script.src = 'https://www.google.com/recaptcha/api.js?render=' + encodeURIComponent(siteKey);
+      script.async = true;
+      script.onload = execute;
+      script.onerror = fail;
+      document.head.appendChild(script);
+    });
+  }
   if (contactForm) {
     const carsServices = {
       discount_negotiation: 'ディスカウント交渉代行',
@@ -405,6 +435,8 @@
       submit.disabled = true;
       setStatus(null, '送信中です…');
       try {
+        const siteKey = contactForm.dataset.recaptchaSiteKey;
+        if (siteKey) data.recaptcha_token = await getContactToken(siteKey);
         const response = await fetch('/api/contact', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
