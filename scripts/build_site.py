@@ -2,6 +2,7 @@
 """Build the DXTRL static site with the Python standard library only."""
 import html
 import json
+import os
 import re
 import shutil
 from html.parser import HTMLParser
@@ -13,6 +14,13 @@ SRC = ROOT / 'src'
 OUT = ROOT / 'dist'
 E = html.escape
 SITE_URL = 'https://dxtrl.com'
+RECAPTCHA_ENABLED = os.environ.get('CONTACT_RECAPTCHA_ENABLED') == '1'
+RECAPTCHA_SITE_KEY = os.environ.get('CONTACT_RECAPTCHA_SITE_KEY', '')
+if RECAPTCHA_ENABLED and (
+    not re.fullmatch(r'[A-Za-z0-9_-]{20,128}', RECAPTCHA_SITE_KEY)
+    or not os.environ.get('CONTACT_RECAPTCHA_SECRET_KEY', '').strip()
+):
+    raise ValueError('Both contact reCAPTCHA keys are required before enabling protection')
 ORG_ID = SITE_URL + '/#organization'
 ANALYTICS_ID = json.loads((SRC / 'content/analytics.json').read_text()).get('measurement_id') or ''
 if ANALYTICS_ID and not re.fullmatch(r'G-[A-Z0-9]{10}', ANALYTICS_ID):
@@ -111,9 +119,11 @@ def page(path, title, description, content, active='', cta=True, body_class='', 
     contact_href = '#ax-contact' if landing else '/contact/'
     contact_label = 'AI活用を相談する' if landing else 'お問い合わせ'
     head = f'''<!doctype html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="{E(description, quote=True)}"><title>{E(title)}</title><meta property="og:title" content="{E(title, quote=True)}"><meta property="og:description" content="{E(description, quote=True)}"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><link rel="icon" href="/assets/dxtrl-official.png" type="image/png"><link rel="stylesheet" href="/styles.css?v=20261125-headings"><link rel="stylesheet" href="/tech.css?v=20261125-headings"><script src="/app.js?v=20261026-lymo-families" defer></script>{analytics_tag}{extra_head}</head>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="{E(description, quote=True)}"><title>{E(title)}</title><meta property="og:title" content="{E(title, quote=True)}"><meta property="og:description" content="{E(description, quote=True)}"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><link rel="icon" href="/assets/dxtrl-official.png" type="image/png"><link rel="stylesheet" href="/styles.css?v=20261125-headings"><link rel="stylesheet" href="/tech.css?v=20261125-headings"><script src="/app.js?v=20261211-contact" defer></script>{analytics_tag}{extra_head}</head>
 <body class="{body_class}"><a class="skip-link" href="#main">本文へ移動</a><header class="site-header"><a class="wordmark" href="/" aria-label="DXTRL ホーム">{LOGO}</a><nav class="desktop-nav" aria-label="メインナビゲーション">{nav(active, landing=landing)}</nav><a class="header-contact" href="{contact_href}">{contact_label} <span aria-hidden="true">↗</span></a><button class="menu-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button></header><nav class="mobile-menu" id="mobile-menu" aria-label="モバイルナビゲーション" inert>{nav(active, True, landing=landing)}<p>DRIVING THE NEXT MOBILITY.</p></nav><main id="main">'''
     footer = f'''</main><footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="wordmark" href="/" aria-label="DXTRL ホーム">{LOGO}</a><nav class="footer-links" aria-label="フッターナビゲーション">{nav(active)}<a href="/contact/">お問い合わせ</a><a href="/access-analysis/">アクセス解析について</a></nav><a class="back-top" href="#top" aria-label="ページの先頭へ">↑</a></div><nav class="footer-external" aria-label="主な事業・公式メディア"><a href="/dealer-ax/">Dealer AX <span aria-hidden="true">↗</span></a><a href="/service/dealer-intelligence/#dealer-os">Dealer OS <span aria-hidden="true">↗</span></a><a href="/service/Lymo/">Lymo <span aria-hidden="true">↗</span></a><a href="/service/lymo-series/">Lymoシリーズ <span aria-hidden="true">↗</span></a><a href="https://note.com/dxtrl" target="_blank" rel="noopener noreferrer">公式note <span aria-hidden="true">↗</span></a></nav><div class="footer-bottom"><span>DRIVING THE NEXT MOBILITY.</span><span>© 2026 DXTRL Inc.</span></div><p class="footer-ai-note">本サイト内の画像の一部はAIで生成しています</p></div></footer></body></html>'''
+    if RECAPTCHA_ENABLED and path in ('/contact/', '/dealer-ax/'):
+        content = content.replace('<form id="contact-form"', f'<form id="contact-form" data-recaptcha-site-key="{E(RECAPTCHA_SITE_KEY, quote=True)}"', 1)
     target.write_text(head + content + (CTA if cta else '') + footer, encoding='utf-8')
 
 def breadcrumbs(label, parent=None):

@@ -22,6 +22,30 @@ function escapeHtml(value) {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
+async function checkRecaptcha(token) {
+  if (typeof token !== 'string' || !token || token.length > 4096) return 'rejected';
+  const secret = process.env.CONTACT_RECAPTCHA_SECRET_KEY;
+  if (!secret) return 'unavailable';
+  const hostnames = (process.env.CONTACT_RECAPTCHA_HOSTS || 'dxtrl.com,www.dxtrl.com')
+    .split(',').map(host => host.trim().toLowerCase()).filter(Boolean);
+  try {
+    const result = await fetch('https://www.google.com/recaptcha/api/siteverify', {
+      method: 'POST',
+      body: new URLSearchParams({ secret, response: token }),
+      signal: AbortSignal.timeout(4000)
+    });
+    if (!result.ok) return 'unavailable';
+    const assessment = await result.json();
+    if (assessment['error-codes']?.some(code =>
+      ['missing-input-secret', 'invalid-input-secret'].includes(code))) return 'unavailable';
+    return assessment.success === true && assessment.action === 'contact' &&
+      typeof assessment.hostname === 'string' && hostnames.includes(assessment.hostname.toLowerCase()) &&
+      typeof assessment.score === 'number' && assessment.score >= 0.5 ? 'accepted' : 'rejected';
+  } catch {
+    return 'unavailable';
+  }
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
@@ -42,6 +66,16 @@ export default async function handler(req, res) {
   }
   if (!EMAIL_RE.test(data.email)) {
     return res.status(400).json({ error: 'メールアドレスの形式を確認してください。' });
+  }
+
+  if (process.env.CONTACT_RECAPTCHA_ENABLED === '1') {
+    const result = await checkRecaptcha(body.recaptcha_token);
+    if (result !== 'accepted') {
+      if (result === 'unavailable') console.error('Contact reCAPTCHA verification unavailable');
+      return res.status(result === 'unavailable' ? 503 : 403).json({
+        error: '送信の確認ができませんでした。時間を置いて再度お試しいただくか、お電話でお問い合わせください。'
+      });
+    }
   }
 
   const apiKey = process.env.RESEND_API_KEY;
