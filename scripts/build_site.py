@@ -352,7 +352,7 @@ if __name__ == '__main__':
 
     corporate_cards = '''
 <article class="service-card"><p class="eyebrow">01 / FIELD INTELLIGENCE</p><figure class="service-card-media"><img src="/assets/illustrations/dealer-ax.webp" width="1672" height="941" alt="ディーラーの担当者と実装パートナーが、タブレットを囲んで現場の業務改善に取り組むイラスト" loading="lazy"></figure><h2>Dealer AX</h2><p class="service-summary">自動車ディーラー向けAI現場実装支援サービス</p><p>業務設計、AI活用、実装・運用を一体で支援。現場の変革を、お客様と向き合う時間へつなげます。</p><a class="text-link" href="/dealer-ax/">詳しく見る <span aria-hidden="true">↗</span></a></article>
-<article class="service-card"><p class="eyebrow">02 / OPERATING SYSTEM</p><figure class="service-card-media"><img src="/assets/illustrations/dealer-os.webp" width="1672" height="941" alt="顧客対応・車両・整備・事務の現場を、共通の基盤でつなぐDealer OSのイラスト" loading="lazy"></figure><h2>Dealer OS</h2><p class="service-summary">L4 POVの運用を支える、将来のFMSへ</p><p>人が運転する車の共同使用・管理を出発点に、L4 POV（自家用車を対象とするレベル4自動運転）のフリートマネジメントシステム（FMS）を目指します。地域の運行を支える、ディーラーの将来の基幹システム構想です。</p><div class="link-actions"><a class="text-link" href="https://dealer.lymo.life/" target="_blank" rel="noopener noreferrer">Lymoのディーラー向けサイトを見る <span aria-hidden="true">↗</span></a><a class="text-link" href="/service/dealer-intelligence/#dealer-os">車両・運行管理の構想を見る <span aria-hidden="true">↗</span></a></div></article>'''
+<article class="service-card"><p class="eyebrow">02 / OPERATING SYSTEM</p><figure class="service-card-media"><img src="/assets/illustrations/dealer-os.webp" width="1672" height="941" alt="顧客対応・車両・整備・事務の現場を、共通の基盤でつなぐDealer OSのイラスト" loading="lazy"></figure><h2>Dealer OS</h2><p class="service-summary">L4 POVの運用を支える、将来のFMSへ</p><p>人が運転する車の共同使用・管理を出発点に、L4 POV（自家用車を対象とするレベル4自動運転）のフリートマネジメントシステム（FMS）を目指します。地域の運行を支える、ディーラーの将来の基幹システム構想です。</p><div class="link-actions"><a class="text-link" href="/service/dealer-intelligence/#dealer-os">車両・運行管理の構想を見る <span aria-hidden="true">↗</span></a></div></article>'''
     services_by_path = {s['path']: s for s in services}
     lymo_groups = lymo_catalog_card(services_by_path['/service/Lymo'], 'customer') + lymo_catalog_card(services_by_path['/service/lymo-series'], 'dealer')
     supporting = [s for s in services if s['path'] in ('/service/dtf', '/service/x-iuiE4-', '/service/lymo-agent')]
@@ -363,7 +363,7 @@ if __name__ == '__main__':
         hero = f'<section class="page-hero" id="top"><div class="wrap">{breadcrumbs("SERVICE", ("/service/", "BUSINESS"))}<p class="eyebrow">{s["label"]}</p><h1>{E(s["display_name"])}</h1><p class="intro">{E(subtitle)}</p></div></section>'
         external = ''
         if s['external_url']:
-            external_label = s.get('external_label') or ('Lymoのディーラー向けサイトを見る' if s['path'] == '/service/dealer-intelligence' else '公式サービスサイトへ')
+            external_label = s.get('external_label') or '公式サービスサイトへ'
             external = f'<a class="button secondary" href="{s["external_url"]}" target="_blank" rel="noopener noreferrer">{external_label} <span aria-hidden="true">↗</span></a>'
         if s['photo']:
             photo = service_visual(s)
