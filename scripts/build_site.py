@@ -120,7 +120,7 @@ def page(path, title, description, content, active='', cta=True, body_class='', 
     contact_href = '#ax-contact' if landing else '/contact/'
     contact_label = 'AI活用を相談する' if landing else 'お問い合わせ'
     head = f'''<!doctype html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="{E(description, quote=True)}"><title>{E(title)}</title><meta property="og:title" content="{E(title, quote=True)}"><meta property="og:description" content="{E(description, quote=True)}"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><link rel="icon" href="/assets/dxtrl-official.png" type="image/png"><link rel="stylesheet" href="/styles.css?v=20261125-headings"><link rel="stylesheet" href="/tech.css?v=20261214-lymo-management"><script src="/app.js?v=20261211-contact" defer></script>{analytics_tag}{extra_head}</head>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="{E(description, quote=True)}"><title>{E(title)}</title><meta property="og:title" content="{E(title, quote=True)}"><meta property="og:description" content="{E(description, quote=True)}"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><link rel="icon" href="/assets/dxtrl-official.png" type="image/png"><link rel="stylesheet" href="/styles.css?v=20261125-headings"><link rel="stylesheet" href="/tech.css?v=20261214-three-functions"><script src="/app.js?v=20261211-contact" defer></script>{analytics_tag}{extra_head}</head>
 <body class="{body_class}"><a class="skip-link" href="#main">本文へ移動</a><header class="site-header"><a class="wordmark" href="/" aria-label="DXTRL ホーム">{LOGO}</a><nav class="desktop-nav" aria-label="メインナビゲーション">{nav(active, landing=landing)}</nav><a class="header-contact" href="{contact_href}">{contact_label} <span aria-hidden="true">↗</span></a><button class="menu-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button></header><nav class="mobile-menu" id="mobile-menu" aria-label="モバイルナビゲーション" inert>{nav(active, True, landing=landing)}<p>DRIVING THE NEXT MOBILITY.</p></nav><main id="main">'''
     footer = f'''</main><footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="wordmark" href="/" aria-label="DXTRL ホーム">{LOGO}</a><nav class="footer-links" aria-label="フッターナビゲーション">{nav(active)}<a href="/contact/">お問い合わせ</a><a href="/access-analysis/">アクセス解析について</a></nav><a class="back-top" href="#top" aria-label="ページの先頭へ">↑</a></div><nav class="footer-external" aria-label="主な事業・公式メディア"><a href="/dealer-ax/">Dealer AX <span aria-hidden="true">↗</span></a><a href="/service/dealer-intelligence/#dealer-os">Dealer OS <span aria-hidden="true">↗</span></a><a href="/service/Lymo/">Lymo <span aria-hidden="true">↗</span></a><a href="/service/lymo-series/">Lymoシリーズ <span aria-hidden="true">↗</span></a><a href="https://note.com/dxtrl" target="_blank" rel="noopener noreferrer">公式note <span aria-hidden="true">↗</span></a></nav><div class="footer-bottom"><span>DRIVING THE NEXT MOBILITY.</span><span>© 2026 DXTRL Inc.</span></div><p class="footer-ai-note">本サイト内の画像の一部はAIで生成しています</p></div></footer></body></html>'''
     if RECAPTCHA_ENABLED and path in ('/contact/', '/dealer-ax/'):
@@ -218,7 +218,7 @@ def dealer_os_diagram():
 def lymo_management_section(detail=False):
     heading = 2 if detail else 4
     classes = 'product-family product-family-detail' if detail else 'product-family'
-    intro = f'<section class="{classes} lymo-management" aria-labelledby="lymo-management-title"><div class="product-family-heading"><p class="eyebrow">FOR DEALERS / LYMO MANAGEMENT</p><h{heading} id="lymo-management-title">ディーラー向け管理画面の2つの機能。</h{heading}><p>Lymo本体の管理画面で、車両を利用できる人や条件を管理し、利用後のお客様との商談を支えます。</p></div>'
+    intro = f'<section class="{classes} lymo-management" aria-labelledby="lymo-management-title"><div class="product-family-heading"><p class="eyebrow">FOR DEALERS</p><h{heading} id="lymo-management-title">自動車ディーラー様向けの三つの機能</h{heading}><p>SNSでの発信から、車両の公開・利用者管理、利用後の購入相談まで。ディーラーの日々の運営と車両活用を支えます。</p></div>'
     return intro + lymo_product_cards('management', heading=heading + 1, detail=detail) + '</section>'
 
 def lymo_management_links():
@@ -227,7 +227,7 @@ def lymo_management_links():
     for p in LYMO_PRODUCTS['management']:
         legacy = f'<span id="{p["legacy_id"]}"></span>' if p.get('legacy_id') else ''
         links.append(f'{legacy}<a id="{p["id"]}" href="/service/Lymo/#{p["id"]}">{E(p["name"])}</a>')
-    return '<p class="product-family-note">Lymo本体のディーラー向け管理機能（' + '・'.join(links) + '）は、Lymoの紹介ページでご案内しています。</p>'
+    return '<p class="product-family-note">自動車ディーラー様向けの三つの機能（' + '・'.join(links) + '）は、Lymoの紹介ページでご案内しています。</p>'
 
 def lymo_product_cards(group, heading=3, detail=False):
     cards = []
@@ -246,13 +246,14 @@ def lymo_product_cards(group, heading=3, detail=False):
         icon = product_icon(product['role']) if group == 'dealer' else ''
         purpose = f'<p class="product-purpose">{E(product["summary"])}</p>' if product.get('summary') else ''
         headline = f'<p class="product-headline">{E(product["headline"])}</p>' if product.get('headline') else ''
+        fee = f'<p class="product-fee">{E(product["fee_note"])}</p>' if product.get('fee_note') else ''
         cards.append(f'''<article class="product-card"{identity}>
 <div class="product-card-label"{legacy_identity}><span>{E(product['label'])}</span>{status}</div>
 {icon}
 <h{heading}>{E(product['name'])}</h{heading}>
 {purpose}
 {headline}
-<p class="product-description">{E(product['description'])}</p>{link}</article>''')
+<p class="product-description">{E(product['description'])}</p>{fee}{link}</article>''')
     return f'<div class="product-grid product-grid-{group}">' + ''.join(cards) + '</div>'
 
 def lymo_family_section(group):
