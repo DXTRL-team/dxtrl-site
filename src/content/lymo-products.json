@@ -34,6 +34,45 @@
   ],
   "dealer": [
     {
+      "id": "top-salesman-ai",
+      "name": "トップセールスマンAI",
+      "label": "SALES / 営業",
+      "summary": "商談相談・ロールプレイング",
+      "headline": "トップセールスの考え方を、日々の商談へ。",
+      "description": "優れた営業担当者の知見や判断基準をもとに、営業スタッフの商談相談やロールプレイングを支えるAIを開発しています。",
+      "status": "開発中",
+      "url": "/contact/",
+      "link_label": "導入・実証について相談する",
+      "role": "sales",
+      "role_label": "営業"
+    },
+    {
+      "id": "lymo-fleet",
+      "name": "Lymo Fleet",
+      "label": "FLEET / 車両",
+      "summary": "統合車両管理",
+      "headline": "車両と予定を、ひとつに。",
+      "description": "新車・中古車・試乗車・代車の情報と利用予定をまとめて把握。試乗・代車・販売など本来の用途を優先しながら、どの車をいつ活用できるかを確認し、部門をまたぐ車両の割り当てを支援します。",
+      "url": "/assets/documents/lymo-fleet-product-guide.pdf",
+      "link_label": "商品紹介資料を見る（PDF）",
+      "role": "fleet",
+      "role_label": "車両"
+    },
+    {
+      "id": "lymo-circle",
+      "name": "Lymo Circle",
+      "label": "COMMUNITY / 顧客接点",
+      "summary": "コミュニティ運営",
+      "headline": "納車後も、つながりが続く。",
+      "description": "新車紹介ライブとアーカイブ、タイヤ交換キャンペーン、限定アクセサリーや厳選下取り車の情報を届ける。既納客との接点を保ち、再来店や買い替えにつなげます。",
+      "url": "/assets/documents/lymo-circle-product-guide.pdf",
+      "link_label": "商品紹介資料を見る（PDF）",
+      "role": "circle",
+      "role_label": "顧客接点"
+    }
+  ],
+  "related_resources": [
+    {
       "id": "lymo-ex",
       "legacy_id": "lymo-closed",
       "name": "Lymo Ex",
@@ -52,26 +91,6 @@
       "headline": "試乗の体験を、次の商談へ。",
       "description": "試乗・利用後の購入相談やフォローを支援。Lymoで提供している中古車在庫を、そのまま販売にも活用し、車両体験を商談につなげます。",
       "url": "/assets/documents/lymo-sales-product-guide.pdf",
-      "link_label": "商品紹介資料を見る（PDF）"
-    },
-    {
-      "id": "lymo-fleet",
-      "name": "Lymo Fleet",
-      "label": "FLEET",
-      "summary": "統合車両管理",
-      "headline": "車両と予定を、ひとつに。",
-      "description": "新車・中古車・試乗車・代車の情報と利用予定をまとめて把握。試乗・代車・販売など本来の用途を優先しながら、どの車をいつ活用できるかを確認し、部門をまたぐ車両の割り当てを支援します。",
-      "url": "/assets/documents/lymo-fleet-product-guide.pdf",
-      "link_label": "商品紹介資料を見る（PDF）"
-    },
-    {
-      "id": "lymo-circle",
-      "name": "Lymo Circle",
-      "label": "COMMUNITY",
-      "summary": "コミュニティ運営",
-      "headline": "納車後も、つながりが続く。",
-      "description": "新車紹介ライブとアーカイブ、タイヤ交換キャンペーン、限定アクセサリーや厳選下取り車の情報を届ける。既納客との接点を保ち、再来店や買い替えにつなげます。",
-      "url": "/assets/documents/lymo-circle-product-guide.pdf",
       "link_label": "商品紹介資料を見る（PDF）"
     }
   ]
