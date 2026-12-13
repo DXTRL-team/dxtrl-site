@@ -219,8 +219,7 @@ def lymo_management_section(detail=False):
     heading = 2 if detail else 4
     classes = 'product-family product-family-detail' if detail else 'product-family'
     intro = f'<section class="{classes} lymo-management" aria-labelledby="lymo-management-title"><div class="product-family-heading"><p class="eyebrow">FOR DEALERS / LYMO MANAGEMENT</p><h{heading} id="lymo-management-title">ディーラー向け管理画面の2つの機能。</h{heading}><p>Lymo本体の管理画面で、車両を利用できる人や条件を管理し、利用後のお客様との商談を支えます。</p></div>'
-    note = '<p class="product-family-note">各機能の活用例はPDFでご覧いただけます。資料内のサービス構成には、作成時点の表記が含まれます。</p>'
-    return intro + lymo_product_cards('management', heading=heading + 1, detail=detail) + note + '</section>'
+    return intro + lymo_product_cards('management', heading=heading + 1, detail=detail) + '</section>'
 
 def lymo_management_links():
     # Preserve previously shared series anchors while pointing to the current home of these features.
@@ -240,16 +239,19 @@ def lymo_product_cards(group, heading=3, detail=False):
             tab_attrs = '' if product['url'] == '/contact/' else ' target="_blank" rel="noopener noreferrer"'
             link = f'<a class="product-link" href="{E(product["url"], quote=True)}"{tab_attrs}>{E(product["link_label"])} <span aria-hidden="true">↗</span></a>'
         elif not detail:
-            link = f'<a class="product-link" href="/service/lymo-series/#{product["id"]}">{E(product["name"])}を知る <span aria-hidden="true">↗</span></a>'
+            path = '/service/Lymo/' if group == 'management' else '/service/lymo-series/'
+            link = f'<a class="product-link" href="{path}#{product["id"]}">{E(product["name"])}を知る <span aria-hidden="true">↗</span></a>'
         else:
             link = ''
         icon = product_icon(product['role']) if group == 'dealer' else ''
+        purpose = f'<p class="product-purpose">{E(product["summary"])}</p>' if product.get('summary') else ''
+        headline = f'<p class="product-headline">{E(product["headline"])}</p>' if product.get('headline') else ''
         cards.append(f'''<article class="product-card"{identity}>
 <div class="product-card-label"{legacy_identity}><span>{E(product['label'])}</span>{status}</div>
 {icon}
 <h{heading}>{E(product['name'])}</h{heading}>
-<p class="product-purpose">{E(product['summary'])}</p>
-<p class="product-headline">{E(product['headline'])}</p>
+{purpose}
+{headline}
 <p class="product-description">{E(product['description'])}</p>{link}</article>''')
     return f'<div class="product-grid product-grid-{group}">' + ''.join(cards) + '</div>'
 
