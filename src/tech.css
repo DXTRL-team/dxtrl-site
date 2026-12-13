@@ -338,6 +338,7 @@ html:not(.js) .map-popup-close{display:none}
 .product-grid{display:grid;gap:18px}
 .product-grid-customer{grid-template-columns:repeat(3,minmax(0,1fr))}
 .product-grid-dealer{grid-template-columns:repeat(3,minmax(0,1fr))}
+.product-grid-management{grid-template-columns:repeat(2,minmax(0,1fr))}
 .product-card{display:flex;flex-direction:column;min-width:0;padding:25px;background:#f4f7f5;border:1px solid var(--line);border-top:3px solid var(--green);scroll-margin-top:120px}
 .product-card-label[id]{scroll-margin-top:145px}
 .product-card-label{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:16px;font:400 .75rem/1.6 Consolas,monospace;letter-spacing:.08em;color:var(--muted)}
@@ -349,6 +350,8 @@ html:not(.js) .map-popup-close{display:none}
 .product-link{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:15px;margin-top:auto;font-size:.8125rem;font-weight:600;color:var(--green);line-height:1.7}
 .product-link span{font-size:1.25rem;flex-shrink:0}
 .product-family .product-family-note{font-size:.875rem;line-height:1.9;color:var(--muted);margin-top:22px}
+.product-family-note a{text-decoration:underline;text-underline-offset:3px}
+.product-family-note [id]{scroll-margin-top:120px}
 .product-family-detail{margin-top:70px;padding-top:40px}
 .lymo-catalog-groups{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:30px;align-items:stretch}
 .lymo-catalog-card{display:flex;flex-direction:column;align-items:stretch;min-width:0;padding:30px}
@@ -388,7 +391,7 @@ html:not(.js) .map-popup-close{display:none}
   .business-tab strong{font-size:clamp(1.125rem,5vw,1.5rem);white-space:nowrap}
   .business-tab small{font-size:.75rem;line-height:1.6}
   .business-tab>span:first-child{font-size:.6875rem;letter-spacing:0}
-  .product-panel-intro,.product-grid-dealer{grid-template-columns:1fr}
+  .product-panel-intro,.product-grid-dealer,.product-grid-management{grid-template-columns:1fr}
   .product-panel-intro{gap:28px}
   .product-family{margin-top:30px;padding-top:25px}
   .product-family-heading h2,.product-family-heading h4{font-size:1.25rem}
