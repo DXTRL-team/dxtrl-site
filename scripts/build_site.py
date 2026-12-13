@@ -120,7 +120,7 @@ def page(path, title, description, content, active='', cta=True, body_class='', 
     contact_href = '#ax-contact' if landing else '/contact/'
     contact_label = 'AI活用を相談する' if landing else 'お問い合わせ'
     head = f'''<!doctype html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="{E(description, quote=True)}"><title>{E(title)}</title><meta property="og:title" content="{E(title, quote=True)}"><meta property="og:description" content="{E(description, quote=True)}"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><link rel="icon" href="/assets/dxtrl-official.png" type="image/png"><link rel="stylesheet" href="/styles.css?v=20261125-headings"><link rel="stylesheet" href="/tech.css?v=20261214-l4-series"><script src="/app.js?v=20261211-contact" defer></script>{analytics_tag}{extra_head}</head>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="{E(description, quote=True)}"><title>{E(title)}</title><meta property="og:title" content="{E(title, quote=True)}"><meta property="og:description" content="{E(description, quote=True)}"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><link rel="icon" href="/assets/dxtrl-official.png" type="image/png"><link rel="stylesheet" href="/styles.css?v=20261125-headings"><link rel="stylesheet" href="/tech.css?v=20261214-lymo-management"><script src="/app.js?v=20261211-contact" defer></script>{analytics_tag}{extra_head}</head>
 <body class="{body_class}"><a class="skip-link" href="#main">本文へ移動</a><header class="site-header"><a class="wordmark" href="/" aria-label="DXTRL ホーム">{LOGO}</a><nav class="desktop-nav" aria-label="メインナビゲーション">{nav(active, landing=landing)}</nav><a class="header-contact" href="{contact_href}">{contact_label} <span aria-hidden="true">↗</span></a><button class="menu-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button></header><nav class="mobile-menu" id="mobile-menu" aria-label="モバイルナビゲーション" inert>{nav(active, True, landing=landing)}<p>DRIVING THE NEXT MOBILITY.</p></nav><main id="main">'''
     footer = f'''</main><footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="wordmark" href="/" aria-label="DXTRL ホーム">{LOGO}</a><nav class="footer-links" aria-label="フッターナビゲーション">{nav(active)}<a href="/contact/">お問い合わせ</a><a href="/access-analysis/">アクセス解析について</a></nav><a class="back-top" href="#top" aria-label="ページの先頭へ">↑</a></div><nav class="footer-external" aria-label="主な事業・公式メディア"><a href="/dealer-ax/">Dealer AX <span aria-hidden="true">↗</span></a><a href="/service/dealer-intelligence/#dealer-os">Dealer OS <span aria-hidden="true">↗</span></a><a href="/service/Lymo/">Lymo <span aria-hidden="true">↗</span></a><a href="/service/lymo-series/">Lymoシリーズ <span aria-hidden="true">↗</span></a><a href="https://note.com/dxtrl" target="_blank" rel="noopener noreferrer">公式note <span aria-hidden="true">↗</span></a></nav><div class="footer-bottom"><span>DRIVING THE NEXT MOBILITY.</span><span>© 2026 DXTRL Inc.</span></div><p class="footer-ai-note">本サイト内の画像の一部はAIで生成しています</p></div></footer></body></html>'''
     if RECAPTCHA_ENABLED and path in ('/contact/', '/dealer-ax/'):
@@ -215,12 +215,20 @@ def dealer_os_diagram():
 <div class="fms-stage fms-future"><span class="fms-stage-label">03 / 将来構想</span><strong>Dealer OS <small>L4 POV向けFMS</small></strong><div class="fms-decisions"><span>運行計画</span><span>車両割当</span><span>現場連携</span></div><p>地域の運行主体と、事業運営側の判断を支える</p></div>
 <figcaption>L4 POV＝自家用車を対象とするレベル4自動運転。<br>現在の運用からつくる将来構想です。</figcaption></figure>'''
 
-def lymo_related_resources():
-    items = []
-    for p in LYMO_PRODUCTS['related_resources']:
+def lymo_management_section(detail=False):
+    heading = 2 if detail else 4
+    classes = 'product-family product-family-detail' if detail else 'product-family'
+    intro = f'<section class="{classes} lymo-management" aria-labelledby="lymo-management-title"><div class="product-family-heading"><p class="eyebrow">FOR DEALERS / LYMO MANAGEMENT</p><h{heading} id="lymo-management-title">ディーラー向け管理画面の2つの機能。</h{heading}><p>Lymo本体の管理画面で、車両を利用できる人や条件を管理し、利用後のお客様との商談を支えます。</p></div>'
+    note = '<p class="product-family-note">各機能の活用例はPDFでご覧いただけます。資料内のサービス構成には、作成時点の表記が含まれます。</p>'
+    return intro + lymo_product_cards('management', heading=heading + 1, detail=detail) + note + '</section>'
+
+def lymo_management_links():
+    # Preserve previously shared series anchors while pointing to the current home of these features.
+    links = []
+    for p in LYMO_PRODUCTS['management']:
         legacy = f'<span id="{p["legacy_id"]}"></span>' if p.get('legacy_id') else ''
-        items.append(f'<div id="{p["id"]}" class="product-resource">{legacy}<div><h3>{E(p["name"])}</h3><p>{E(p["description"])}</p></div><a class="text-link" href="{E(p["url"], quote=True)}" target="_blank" rel="noopener noreferrer">{E(p["link_label"])} <span aria-hidden="true">↗</span></a></div>')
-    return '<section class="product-resources" aria-labelledby="product-resources-title"><p class="eyebrow">RELATED RESOURCES</p><h2 id="product-resources-title">車両活用に関する関連資料</h2>' + ''.join(items) + '</section>'
+        links.append(f'{legacy}<a id="{p["id"]}" href="/service/Lymo/#{p["id"]}">{E(p["name"])}</a>')
+    return '<p class="product-family-note">Lymo本体のディーラー向け管理機能（' + '・'.join(links) + '）は、Lymoの紹介ページでご案内しています。</p>'
 
 def lymo_product_cards(group, heading=3, detail=False):
     cards = []
@@ -251,7 +259,7 @@ def lymo_family_section(group):
     description = 'Lymoの車両体験を軸に、Cars・Pass・Plusでクルマとの関わり方をひろげます。既存車両を共に使う運用経験を、将来のDealer OSによる地域の車両・運行管理にもつなげていきます。' if customer else 'Lymoシリーズは、ディーラー向けの実務製品群です。いま人が運転する車両と予定をLymo Fleetで管理する経験を、将来のDealer OSによるL4 POV（自家用車を対象とするレベル4自動運転）の運行管理へつなげていきます。'
     label = 'WITH LYMO' if customer else 'FOR DEALERS'
     note = '' if customer else '<p class="product-family-note">提供状況・導入する機能・既存システムとの連携範囲は、ご相談内容に合わせてご案内します。</p><a class="text-link" href="/contact/">Lymoシリーズの導入を相談する <span aria-hidden="true">↗</span></a>'
-    return f'<section class="product-family product-family-detail" aria-labelledby="{group}-family-title"><div class="product-family-heading"><p class="eyebrow">{label}</p><h2 id="{group}-family-title">{title}</h2><p>{description}</p></div>' + ('' if customer else lymo_series_diagram()) + lymo_product_cards(group, detail=True) + note + '</section>' + ('' if customer else lymo_related_resources())
+    return f'<section class="product-family product-family-detail" aria-labelledby="{group}-family-title"><div class="product-family-heading"><p class="eyebrow">{label}</p><h2 id="{group}-family-title">{title}</h2><p>{description}</p></div>' + ('' if customer else lymo_series_diagram()) + lymo_product_cards(group, detail=True) + note + ('' if customer else lymo_management_links()) + '</section>' + (lymo_management_section(detail=True) if customer else '')
 
 def lymo_catalog_card(service, group):
     children = ''.join(f'<li><a href="{service["path"]}/#{product["id"]}"><strong>{E(product["name"])}</strong><span>{E(product["summary"])}</span><b aria-hidden="true">↗</b></a></li>' for product in LYMO_PRODUCTS[group])
@@ -289,7 +297,7 @@ if __name__ == '__main__':
 
     first = articles[0]
     ticker = f'<a class="news-ticker wrap" href="{first["path"]}/"><span class="eyebrow">LATEST NEWS</span><time datetime="{first["date"].replace(".", "-")}">{first["date"]}</time><strong>{E(first["title"])}</strong><span class="ticker-arrow" aria-hidden="true">↗</span></a>'
-    home = (SRC / 'pages/home.html').read_text().replace('{{LATEST_NEWS}}', ticker).replace('{{NEWS_ROWS}}', news_rows(articles[:3])).replace('{{FUTURE_FILMS}}', future_films()).replace('{{LYMO_CUSTOMER_CARDS}}', lymo_product_cards('customer', heading=5)).replace('{{LYMO_DEALER_CARDS}}', lymo_product_cards('dealer', heading=5)).replace('{{LYMO_SERIES_DIAGRAM}}', lymo_series_diagram()).replace('{{DEALER_OS_DIAGRAM}}', dealer_os_diagram())
+    home = (SRC / 'pages/home.html').read_text().replace('{{LATEST_NEWS}}', ticker).replace('{{NEWS_ROWS}}', news_rows(articles[:3])).replace('{{FUTURE_FILMS}}', future_films()).replace('{{LYMO_CUSTOMER_CARDS}}', lymo_product_cards('customer', heading=5)).replace('{{LYMO_DEALER_CARDS}}', lymo_product_cards('dealer', heading=5)).replace('{{LYMO_SERIES_DIAGRAM}}', lymo_series_diagram()).replace('{{DEALER_OS_DIAGRAM}}', dealer_os_diagram()).replace('{{LYMO_MANAGEMENT_SECTION}}', lymo_management_section())
     for s in services:
         if s['path'] in ('/service/dtf', '/service/x-iuiE4-'):
             home = home.replace(f'<p>{E(s["summary"])}</p>', service_summary(s))
