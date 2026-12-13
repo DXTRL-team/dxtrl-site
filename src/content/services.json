@@ -26,7 +26,7 @@
     "title": "Dealer AX / Dealer OS | 現場のAI活用とL4 POV向けFMS構想",
     "description": "Dealer AXは現場のAI活用・業務改善を支援。Dealer OSは、いま人が運転する車の共同使用・管理から、L4 POV（自家用車を対象とするレベル4自動運転）のフリートマネジメントシステム（FMS）を目指す、ディーラーの将来の基幹システム構想です。",
     "body": "",
-    "external_url": "https://dealer.lymo.life/",
+    "external_url": null,
     "achievements": [
       "大手自動車販売会社（年商1,000億円以上）の全社横断AX支援プロジェクト"
     ],
@@ -46,7 +46,7 @@
     "summary": "営業・車両・顧客接点を支える3製品",
     "description": "Lymoシリーズは、トップセールスマンAI・Lymo Fleet・Lymo Circleの3製品。商談相談・ロールプレイング、車両と予定の管理、納車後の顧客接点づくりを通じて、ディーラーの日々の実務を支えます。トップセールスマンAIは開発中です。",
     "body": "",
-    "external_url": null,
+    "external_url": "https://dealer.lymo.life/",
     "image": "/assets/photos/dealer-neutral.webp",
     "related_paths": [
       "/service/Lymo",
@@ -54,7 +54,8 @@
       "/service/dtf",
       "/service/x-iuiE4-",
       "/service/lymo-agent"
-    ]
+    ],
+    "external_label": "Lymoのディーラー向けサイトを見る"
   },
   {
     "url": "https://dxtrl.com/service/dtf",
