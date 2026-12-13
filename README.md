@@ -415,3 +415,12 @@ Lymo ClosedはLymo Exへ名称を変更しました。商品情報の共通デ�
 既存リンクを維持するため詳細ページは `/service/lymo-agent/` のままです。紹介内容と機能は `src/content/services.json`、トップのカードは `src/pages/home.html`、表示名・画像説明と共通描画は `scripts/build_site.py` で管理します。既存のイラストとレスポンシブレイアウトを再利用しています。
 
 検証コマンド：`python3 scripts/build_site.py`、`python3 scripts/validate_site.py`、`node --check dist/app.js`、`node --check api/contact.js`。
+
+
+### L4 POV向けDealer OS構想・Lymoシリーズ3製品（2026年12月14日）
+
+Dealer OSは、L4 POV（自家用車を対象とするレベル4自動運転）のFMSを目指す将来の基幹システムとして案内しています。いま人が運転する車の共同使用・管理から、関係データと判断ルールをモデル化するオントロジーを土台に、地域の運行主体と事業運営側の判断を支える構想です。トップと詳細ページの図は `dealer_os_diagram()` を共用し、既存のオントロジー関係図・整備遅延の具体例も保持しています。
+
+Lymoシリーズの現在の分類は、トップセールスマンAI（開発中）・Lymo Fleet・Lymo Circleの3製品です。トップセールスマンAIは、優れた営業担当者の知見・判断基準をもとに商談相談やロールプレイングを支えるAIであり、Lymo Salesの名称変更ではありません。製品データは `src/content/lymo-products.json` の `dealer`、図は `lymo_series_diagram()` で共用します。
+
+Lymo Ex・Lymo Salesは同JSONの `related_resources` と詳細ページの関連資料欄で保持し、既存の `#lymo-ex`・`#lymo-closed`・`#lymo-sales` とPDFのURLを維持しています。シリーズ分類の整理を、これらのサービスの提供終了として表示しないでください。Lymo本体のCars・Pass・Plusは別の分類として維持しています。
