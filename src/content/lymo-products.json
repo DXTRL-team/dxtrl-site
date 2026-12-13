@@ -75,23 +75,15 @@
     {
       "id": "lymo-ex",
       "legacy_id": "lymo-closed",
-      "name": "Lymo Ex",
+      "name": "クローズ管理機能",
       "label": "ACCESS",
-      "summary": "車両の限定公開・利用者管理",
-      "headline": "必要な人に、必要な車両を。",
-      "description": "指定した利用者にだけ対象車両を公開し、利用できる範囲を管理。従業員の福利厚生や、入庫客向けの代車利用など、目的に合わせた車両活用を支えます。",
-      "url": "/assets/documents/lymo-ex-product-guide.pdf",
-      "link_label": "紹介資料を見る（PDF）"
+      "description": "車両の公開範囲と利用できる人を限定・管理します。従業員や入庫客など、目的に合わせて利用者を指定できます。"
     },
     {
       "id": "lymo-sales",
-      "name": "Lymo Sales",
+      "name": "販売連携機能",
       "label": "SALES",
-      "summary": "利用後の購入相談・商談フォロー",
-      "headline": "試乗の体験を、次の商談へ。",
-      "description": "Lymoでの試乗や車両利用をきっかけに、購入への関心や連絡希望を確認。担当者の提案・フォローを通じて、購入相談や商談につなげます。Lymoで提供する中古車在庫の販売にも活用できます。",
-      "url": "/assets/documents/lymo-sales-product-guide.pdf",
-      "link_label": "紹介資料を見る（PDF）"
+      "description": "試乗や車両利用の後に、利用者の購入への関心や連絡希望を確認。担当者による購入相談や商談のフォローにつなげます。"
     }
   ]
 }

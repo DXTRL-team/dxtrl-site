@@ -423,6 +423,6 @@ Dealer OSは、L4 POV（自家用車を対象とするレベル4自動運転）�
 
 Lymoシリーズの現在の分類は、トップセールスマンAI（開発中）・Lymo Fleet・Lymo Circleの3製品です。トップセールスマンAIは、優れた営業担当者の知見・判断基準をもとに商談相談やロールプレイングを支えるAIであり、Lymo Salesの名称変更ではありません。製品データは `src/content/lymo-products.json` の `dealer`、図は `lymo_series_diagram()` で共用します。
 
-Lymo Ex・Lymo Salesは、Lymo本体のディーラー向け管理画面の2機能として同JSONの `management` で管理し、`lymo_management_section()` をトップの「03 / MOBILITY」と `/service/Lymo/` で共用しています。Lymo Exは限定公開・利用者管理、Lymo Salesは利用後の購入相談・商談フォローです。公式PDFのURLを維持し、資料内のサービス構成には作成時点の表記が含まれることを案内しています。Lymo本体のCars・Pass・Plusは利用者向けの別分類として維持しています。
+Lymo本体のディーラー向け管理画面の2機能は、公開表記を **クローズ管理機能**・**販売連携機能** に統一しています。独立製品としての旧ブランド名や括弧での併記は行いません。同JSONの `management` で管理し、`lymo_management_section()` をトップの「03 / MOBILITY」と `/service/Lymo/` で共用しています。前者は車両の公開範囲・利用者の管理、後者は利用後の購入相談・商談フォローです。旧名称を含むPDFは配布済みURLを維持し、現行サイトからの紹介導線は外しています。Lymo本体のCars・Pass・Plusは利用者向けの別分類として維持しています。
 
 シリーズ詳細の旧資料欄はLymo詳細への案内に整理しています。既存の `/service/lymo-series/#lymo-ex`・`#lymo-closed`・`#lymo-sales` は残し、現行のLymo詳細の該当機能へつなぎます。`dealer.lymo.life` への共通リンクはトップのLymoシリーズ紹介とシリーズ詳細に保持します。
