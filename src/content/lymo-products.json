@@ -73,17 +73,28 @@
   ],
   "management": [
     {
+      "id": "sns-operation",
+      "name": "SNS運用機能（有料）",
+      "label": "SOCIAL",
+      "description": "ディーラーが運営するInstagramやYouTubeなどの企画・実行、日々の運用・改善を支援。自動車ディーラーやモビリティサービスに特化した実績を活かし、早い段階からインプレッション（表示回数）やフォロワー数の向上に取り組みます。"
+    },
+    {
       "id": "lymo-ex",
       "legacy_id": "lymo-closed",
       "name": "クローズ管理機能",
       "label": "ACCESS",
-      "description": "車両の公開範囲と利用できる人を限定・管理します。従業員や入庫客など、目的に合わせて利用者を指定できます。"
+      "description": "車両の公開範囲と利用できる人を限定・管理します。従業員や入庫客など、目的に合わせて利用者を指定できます。",
+      "url": "/assets/documents/lymo-ex-product-guide.pdf",
+      "link_label": "クローズ管理機能の説明資料（PDF）"
     },
     {
       "id": "lymo-sales",
       "name": "販売連携機能",
       "label": "SALES",
-      "description": "試乗や車両利用の後に、利用者の購入への関心や連絡希望を確認。担当者による購入相談や商談のフォローにつなげます。"
+      "description": "試乗や車両利用の後に、利用者の購入への関心や連絡希望を確認。担当者による購入相談や商談のフォローにつなげます。",
+      "fee_note": "リードの提供に応じて紹介手数料がかかります",
+      "url": "/assets/documents/lymo-sales-product-guide.pdf",
+      "link_label": "販売連携機能の説明資料（PDF）"
     }
   ]
 }
