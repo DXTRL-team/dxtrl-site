@@ -213,7 +213,7 @@ def lymo_product_cards(group, heading=3, detail=False):
 def lymo_family_section(group):
     customer = group == 'customer'
     title = 'Lymoから広がる、3つの体験。' if customer else '店舗を支える、4つの機能。'
-    description = 'Lymoの車両体験を軸に、Cars・Pass・Plusでクルマとの関わり方をひろげます。' if customer else 'Lymoを土台に、公開範囲や必要な機能を店舗の運用に合わせて組み合わせます。'
+    description = 'Lymoの車両体験を軸に、Cars・Pass・Plusでクルマとの関わり方をひろげます。既存車両を共に使う運用経験を、将来のDealer OSによる地域の車両・運行管理にもつなげていきます。' if customer else 'Lymoを土台に、公開範囲や必要な機能を店舗の運用に合わせて組み合わせます。Lymo Fleetで車両と利用予定を管理する経験を重ね、将来のDealer OSによる地域の運行管理へつなげていきます。'
     label = 'WITH LYMO' if customer else 'FOR DEALERS'
     note = '' if customer else '<p class="product-family-note">Lymo Exによる限定公開と、Sales・Fleet・Circleの各機能を組み合わせられます。導入する機能や既存システムとの連携範囲は、ご相談内容に合わせて設計します。</p><a class="text-link" href="/contact/">Lymoシリーズの導入を相談する <span aria-hidden="true">↗</span></a>'
     return f'<section class="product-family product-family-detail" aria-labelledby="{group}-family-title"><div class="product-family-heading"><p class="eyebrow">{label}</p><h2 id="{group}-family-title">{title}</h2><p>{description}</p></div>' + lymo_product_cards(group, detail=True) + note + '</section>'
@@ -243,7 +243,7 @@ if __name__ == '__main__':
     LYMO_PRODUCTS = json.loads((SRC / 'content/lymo-products.json').read_text())
     names = {
         '/service/Lymo': ('Lymo', '03 / MOBILITY PLATFORM', 'クルマとの出会いから、その先へ。', 'lymo-day.webp'),
-        '/service/dealer-intelligence': ('Dealer AX / Dealer OS', 'DEALER INTELLIGENCE', '現場に寄り添い、変革を実装する。', 'dealer-neutral.webp'),
+        '/service/dealer-intelligence': ('Dealer AX / Dealer OS', 'DEALER INTELLIGENCE', 'いまの現場から、未来の車両・運行管理へ。', 'dealer-neutral.webp'),
         '/service/lymo-series': ('Lymoシリーズ', '04 / DEALER SOLUTIONS', '車両と顧客接点を、店舗の力に。', 'dealer-neutral.webp'),
         '/service/dtf': ('Dealer Transformation Fund', '05 / HANDS-ON / 準備中', 'ディーラーの、その先をともに。', 'dtf-ai-native.webp'),
         '/service/x-iuiE4-': ('Lymo Local Partner', '06 / LOCAL MOBILITY', '地域に、新しい移動の選択肢を。', 'local-partner.webp'),
@@ -251,8 +251,6 @@ if __name__ == '__main__':
     }
     for s in services:
         s['display_name'], s['label'], s['heading'], s['photo'] = names[s['path']]
-        if s['path'] == '/service/dealer-intelligence':
-            s['title'] = 'Dealer AX / Dealer OS | 自動車ディーラー経営DX・AX'
 
     first = articles[0]
     ticker = f'<a class="news-ticker wrap" href="{first["path"]}/"><span class="eyebrow">LATEST NEWS</span><time datetime="{first["date"].replace(".", "-")}">{first["date"]}</time><strong>{E(first["title"])}</strong><span class="ticker-arrow" aria-hidden="true">↗</span></a>'
@@ -270,8 +268,8 @@ if __name__ == '__main__':
              'url': SITE_URL + '/', 'inLanguage': 'ja', 'publisher': {'@id': ORG_ID}}
         ],
     })
-    page('/', 'DXTRL｜自動車ディーラー向けAI・モビリティ事業', 'DXTRLは、ディーラーの現場からモビリティの未来をつくる会社です。Dealer AX、Dealer OS、Lymo、Lymoシリーズを通じて、地域の移動に新しい可能性を。', home, extra_head=home_schema)
-    page('/about/', '私たちについて｜DXTRL', 'DXTRLの使命、社名の由来、創業メンバーと会社概要。日本の運用力を、未来の社会基盤へ。', (SRC / 'pages/about.html').read_text(), active='/about/', body_class='about-page')
+    page('/', 'DXTRL｜自動車ディーラー向けAI・モビリティ事業', '自動車ディーラーを、未来のモビリティインフラへ。DXTRLは現場のAI活用と既存車両の共同使用・管理から始め、自動運転時代の車両・運行管理を担うDealer OSの構築を目指します。', home, extra_head=home_schema)
+    page('/about/', '私たちについて｜DXTRL', 'DXTRLの使命、社名の由来、創業メンバーと会社概要。ディーラーの車両・整備・顧客対応の力を生かし、地域の担い手とともに、自動運転時代にも続く移動の基盤を目指します。', (SRC / 'pages/about.html').read_text(), active='/about/', body_class='about-page')
     page('/contact/', 'お問い合わせ｜DXTRL', 'DXTRLへのサービス導入、協業、取材などのお問い合わせ。', (SRC / 'pages/contact.html').read_text(), active='/contact/', cta=False)
 
     dealer_ax_head = '<link rel="stylesheet" href="/dealer-ax.css?v=20261021-support-r1"><meta property="og:image" content="https://dxtrl.com/assets/illustrations/dealer-ax.webp"><meta name="twitter:card" content="summary_large_image">'
@@ -317,18 +315,20 @@ if __name__ == '__main__':
         page(path, a['title'] + '｜DXTRL', re.sub(r'\s+', '', a['body_text'])[:130], content,
              active='/news/', extra_head=json_ld(schema))
 
-    corporate_cards = '''<article class="service-card"><p class="eyebrow">01 / FIELD INTELLIGENCE</p><figure class="service-card-media"><img src="/assets/illustrations/dealer-ax.webp" width="1672" height="941" alt="ディーラーの担当者と実装パートナーが、タブレットを囲んで現場の業務改善に取り組むイラスト" loading="lazy"></figure><h2>Dealer AX</h2><p class="service-summary">自動車ディーラー向けAI現場実装支援サービス</p><p>業務設計、AI活用、実装・運用を一体で支援。現場の変革を、お客様と向き合う時間へつなげます。</p><a class="text-link" href="/dealer-ax/">詳しく見る <span aria-hidden="true">↗</span></a></article><article class="service-card"><p class="eyebrow">02 / OPERATING SYSTEM</p><figure class="service-card-media"><img src="/assets/illustrations/dealer-os.webp" width="1672" height="941" alt="顧客対応・車両・整備・事務の現場を、共通の基盤でつなぐDealer OSのイラスト" loading="lazy"></figure><h2>Dealer OS</h2><p class="service-summary">自動車ディーラー向け業務改善システム</p><p>顧客・車両・店舗と業務ルールを共通のモデルへ。現場の理解、判断、実行を支える基盤を構築します。</p><div class="link-actions"><a class="text-link" href="https://dealer.lymo.life/" target="_blank" rel="noopener noreferrer">Dealer OSを見る <span aria-hidden="true">↗</span></a><a class="text-link" href="/service/dealer-intelligence/#dealer-os">構想を見る <span aria-hidden="true">↗</span></a></div></article>'''
+    corporate_cards = '''
+<article class="service-card"><p class="eyebrow">01 / FIELD INTELLIGENCE</p><figure class="service-card-media"><img src="/assets/illustrations/dealer-ax.webp" width="1672" height="941" alt="ディーラーの担当者と実装パートナーが、タブレットを囲んで現場の業務改善に取り組むイラスト" loading="lazy"></figure><h2>Dealer AX</h2><p class="service-summary">自動車ディーラー向けAI現場実装支援サービス</p><p>業務設計、AI活用、実装・運用を一体で支援。現場の変革を、お客様と向き合う時間へつなげます。</p><a class="text-link" href="/dealer-ax/">詳しく見る <span aria-hidden="true">↗</span></a></article>
+<article class="service-card"><p class="eyebrow">02 / OPERATING SYSTEM</p><figure class="service-card-media"><img src="/assets/illustrations/dealer-os.webp" width="1672" height="941" alt="顧客対応・車両・整備・事務の現場を、共通の基盤でつなぐDealer OSのイラスト" loading="lazy"></figure><h2>Dealer OS</h2><p class="service-summary">自動運転時代の車両・運行管理基盤へ</p><p>いまある車両の活用・管理から、地域の運行を支える将来の基幹システムへ。ディーラーと地域の担い手とともに、フリートマネジメントシステム（FMS）の構築を目指します。</p><div class="link-actions"><a class="text-link" href="https://dealer.lymo.life/" target="_blank" rel="noopener noreferrer">Dealer OSの取り組みを見る <span aria-hidden="true">↗</span></a><a class="text-link" href="/service/dealer-intelligence/#dealer-os">車両・運行管理の構想を見る <span aria-hidden="true">↗</span></a></div></article>'''
     services_by_path = {s['path']: s for s in services}
     lymo_groups = lymo_catalog_card(services_by_path['/service/Lymo'], 'customer') + lymo_catalog_card(services_by_path['/service/lymo-series'], 'dealer')
     supporting = [s for s in services if s['path'] in ('/service/dtf', '/service/x-iuiE4-', '/service/lymo-agent')]
-    service_content = page_hero('BUSINESS', '事業紹介', '現場のAI活用・業務改善から、車両活用、事業承継、地域の移動、求人情報まで。7つの事業・サービス群で、自動車ディーラーを支えます。') + '<section class="section-pad"><div class="wrap"><div class="service-grid core-service-grid catalog-service-grid">' + corporate_cards + '</div><div class="service-grid lymo-catalog-groups">' + lymo_groups + '</div><div class="service-grid supporting-services catalog-service-grid">' + ''.join(service_card(s) for s in supporting) + '</div></div></section>'
-    page('/service/', '事業紹介｜DXTRL', 'Dealer AX、Dealer OS、Lymo、Lymoシリーズ。Cars・Pass・Plus、Ex・Sales・Fleet・Circleと、自動車ディーラー業界求人サイト『Lymoキャリア』などの事業をご紹介します。', service_content, active='/service/')
+    service_content = page_hero('BUSINESS', '事業紹介', '現場のAI活用と既存車両の活用・管理を進め、自動運転時代の運行を支える基盤へ。事業承継や求人情報も含む7つの事業・サービス群で、自動車ディーラーの現在と未来を支えます。') + '<section class="section-pad"><div class="wrap"><div class="service-grid core-service-grid catalog-service-grid">' + corporate_cards + '</div><div class="service-grid lymo-catalog-groups">' + lymo_groups + '</div><div class="service-grid supporting-services catalog-service-grid">' + ''.join(service_card(s) for s in supporting) + '</div></div></section>'
+    page('/service/', '事業紹介｜DXTRL', 'Dealer AXの現場AI支援、Lymoの共同使用、Lymo Fleetの車両・予定管理から、将来のFMSを目指すDealer OSへ。自動車ディーラーを支える7つの事業・サービス群をご紹介します。', service_content, active='/service/')
     for s in services:
         subtitle = s.get('hero_subtitle') or s['title'].split('|', 1)[-1].strip()
         hero = f'<section class="page-hero" id="top"><div class="wrap">{breadcrumbs("SERVICE", ("/service/", "BUSINESS"))}<p class="eyebrow">{s["label"]}</p><h1>{E(s["display_name"])}</h1><p class="intro">{E(subtitle)}</p></div></section>'
         external = ''
         if s['external_url']:
-            external_label = s.get('external_label') or ('Dealer OSを見る' if s['path'] == '/service/dealer-intelligence' else '公式サービスサイトへ')
+            external_label = s.get('external_label') or ('Dealer OSの取り組みを見る' if s['path'] == '/service/dealer-intelligence' else '公式サービスサイトへ')
             external = f'<a class="button secondary" href="{s["external_url"]}" target="_blank" rel="noopener noreferrer">{external_label} <span aria-hidden="true">↗</span></a>'
         if s['photo']:
             photo = service_visual(s)
@@ -339,7 +339,11 @@ if __name__ == '__main__':
         related = '<div class="related-services"><h2>ほかの事業を見る</h2><nav aria-label="関連する事業">' + ''.join(f'<a href="{url}">{E(name)} ↗</a>' for url, name in related_links if not url.startswith(s['path'] + '/')) + '</nav></div>'
         platform_details = service_features(s)
         if s['path'] == '/service/dealer-intelligence':
-            platform_details = f'''<div class="service-platform-grid"><section id="dealer-ax"><p class="eyebrow">01 / FIELD INTELLIGENCE</p><h2>Dealer AX</h2><h3>自動車ディーラー向けAI現場実装支援サービス</h3><figure class="business-illustration"><img src="/assets/illustrations/dealer-ax.webp" width="1672" height="941" alt="ディーラーの担当者と実装パートナーが、タブレットを囲んで現場の業務改善に取り組むイラスト" loading="lazy"></figure><p>日々の業務を知るところから、変革は始まる。業務設計、AI活用、実装・運用を一体で支援し、お客様と向き合う時間を生み出します。</p><div class="tags"><span>業務設計</span><span>AI実装</span><span>運用支援</span></div>{service_achievements(s)}<a class="text-link" href="/dealer-ax/">Dealer AXの支援内容を見る <span aria-hidden="true">↗</span></a></section><section id="dealer-os"><p class="eyebrow">02 / OPERATING SYSTEM</p><h2>Dealer OS</h2><h3>自動車ディーラー向け業務改善システム</h3><figure class="business-illustration"><img src="/assets/illustrations/dealer-os.webp" width="1672" height="941" alt="顧客対応・車両・整備・事務の現場を、共通の基盤でつなぐDealer OSのイラスト" loading="lazy"></figure><p>顧客・車両・店舗の関係と、「点検中の車は貸し出せない」といった業務ルールを整理した「現場の共通地図」がOntology（オントロジー）です。人とAIが同じ前提で判断し、店舗で得た知見をほかの店舗でも使える仕組みに育てるため、Dealer OSの土台にします。</p><div class="tags"><span>業務モデル</span><span>判断・実行</span><span>共通プロダクト</span></div><a class="text-link" href="/#ontology">業務モデルの構想を見る <span aria-hidden="true">↗</span></a></section></div>'''
+            platform_details = f'''<div class="service-platform-grid"><section id="dealer-ax"><p class="eyebrow">01 / FIELD INTELLIGENCE</p><h2>Dealer AX</h2><h3>自動車ディーラー向けAI現場実装支援サービス</h3><figure class="business-illustration"><img src="/assets/illustrations/dealer-ax.webp" width="1672" height="941" alt="ディーラーの担当者と実装パートナーが、タブレットを囲んで現場の業務改善に取り組むイラスト" loading="lazy"></figure><p>日々の業務を知るところから、変革は始まる。業務設計、AI活用、実装・運用を一体で支援し、お客様と向き合う時間を生み出します。</p><div class="tags"><span>業務設計</span><span>AI実装</span><span>運用支援</span></div>{service_achievements(s)}<a class="text-link" href="/dealer-ax/">Dealer AXの支援内容を見る <span aria-hidden="true">↗</span></a></section>
+<section id="dealer-os"><p class="eyebrow">02 / OPERATING SYSTEM</p><h2>Dealer OS</h2><h3>自動運転時代の車両・運行管理基盤へ</h3><figure class="business-illustration"><img src="/assets/illustrations/dealer-os.webp" width="1672" height="941" alt="顧客対応・車両・整備・事務の現場を、共通の基盤でつなぐDealer OSのイラスト" loading="lazy"></figure><p>Dealer OS（ディーラーOS）は、ディーラーが将来、地域で自動運転車を運用するための基幹システムを目指しています。車両の予定・状態と運行を一体で管理する、フリートマネジメントシステム（FMS）の構想です。</p>
+<p>出発点は、Lymoによる既存車両の共同使用と、Lymo Fleetによる車両・利用予定の管理。試乗・代車・販売など本来の用途を優先し、どの車を、いつ、どの用途に使えるかを把握する運用を積み重ねます。</p>
+<p>その経験をもとに、地域の運行主体と、運行計画、整備・充電、車両の引き渡し、異常時の現場対応をつないで管理する仕組みへ。走行を制御する自動運転技術と連携しながら、車両を地域で使い続けるための事業運営側を支えることを目指します。</p>
+<p>顧客・車両・店舗の関係と、「点検中の車は貸し出せない」といった業務ルールを整理した「現場の共通地図」がOntology（オントロジー）です。人とAIが同じ前提で判断できるこの情報の土台を、将来の車両・運行管理につなげます。</p><div class="tags"><span>車両・予定管理</span><span>地域の運行</span><span>将来のFMS構想</span></div><a class="text-link" href="/#ontology">車両と業務をつなぐ仕組みを見る <span aria-hidden="true">↗</span></a></section></div>'''
         if s['path'] == '/service/Lymo':
             platform_details = lymo_family_section('customer')
         elif s['path'] == '/service/lymo-series':
