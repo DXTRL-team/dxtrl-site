@@ -326,7 +326,7 @@ html:not(.js) .map-popup-close{display:none}
 .business-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
 .business-tab{min-width:0}
 .business-tab strong{font-size:clamp(1.25rem,2.35vw,2rem)}
-.core-service-grid.catalog-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.core-service-grid.catalog-service-grid,.supporting-services.catalog-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .business-panel-products{display:block;min-height:0}
 .product-panel-intro{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
 .product-panel-intro .panel-copy{min-width:0}
@@ -379,7 +379,7 @@ html:not(.js) .map-popup-close{display:none}
   .hero-business-links a:first-child{padding-left:18px}
   .hero-business-links a:nth-child(2),.business-tab:nth-child(2){border-right:0}
   .hero-business-links a:nth-child(-n+2),.business-tab:nth-child(-n+2){border-bottom:1px solid #becdc2}
-  .core-service-grid.catalog-service-grid,.lymo-catalog-groups{grid-template-columns:1fr}
+  .core-service-grid.catalog-service-grid,.supporting-services.catalog-service-grid,.lymo-catalog-groups{grid-template-columns:1fr}
   .product-panel-intro{gap:6%}
   .lymo-catalog-card{padding:27px}
 }
