@@ -399,6 +399,18 @@ if __name__ == '__main__':
         page(s['path'] + '/', s['title'] + '｜DXTRL', s['description'], content, active='/service/')
 
     page('/404.html', 'ページが見つかりません｜DXTRL', 'お探しのページは見つかりませんでした。', '<section class="not-found wrap" id="top"><p class="eyebrow">PAGE NOT FOUND</p><h1>404<em>.</em></h1><h2>お探しのページが見つかりません。</h2><p>URLをご確認いただくか、トップページからご覧ください。</p><a class="button" href="/">トップページへ <span aria-hidden="true">↗</span></a></section>', cta=False)
+    # Dealer Marketing is a standalone landing page with its own scoped visual design.
+    # Reuse the existing site analytics policy and shared official assets.
+    marketing_target = OUT / 'dealer-marketing' / 'index.html'
+    marketing_target.parent.mkdir(parents=True, exist_ok=True)
+    marketing_analytics = (
+        f'<script src="/analytics.js?v=20260913" data-measurement-id="{E(ANALYTICS_ID, quote=True)}" '
+        'data-page-location="https://dxtrl.com/dealer-marketing/" defer></script>'
+        if ANALYTICS_ID else ''
+    )
+    marketing_html = (SRC / 'pages/dealer-marketing.html').read_text(encoding='utf-8')
+    marketing_target.write_text(marketing_html.replace('<!-- DEALER_MARKETING_ANALYTICS -->', marketing_analytics), encoding='utf-8')
+
     public_pages = sorted(p for p in OUT.rglob('index.html'))
     sitemap_urls = ''.join('<url><loc>https://dxtrl.com/' + E(p.parent.relative_to(OUT).as_posix().strip('.') + '/', quote=True).lstrip('/') + '</loc></url>' for p in public_pages)
     (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + sitemap_urls + '</urlset>', encoding='utf-8')
