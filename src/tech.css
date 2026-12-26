@@ -514,6 +514,8 @@ html:not(.js) .map-popup-close{display:none}
   text-decoration:none;font-weight:600;
 }
 .dealer-ax-overview .dealer-ax-cta:hover {background:var(--dark);border-color:var(--dark);color:white}
+.dealer-ax-overview .dealer-ax-cta.genba-ax-home-cta{background:#1c1e22;border-color:#1c1e22;color:#fff}
+.dealer-ax-overview .dealer-ax-cta.genba-ax-home-cta:hover{background:#36393f;border-color:#36393f;color:#fff}
 .dealer-ax-overview .dealer-ax-cta:focus-visible,#tab-ax:focus-visible {outline:3px solid #5861cd;outline-offset:3px}
 .dealer-ax-proof {display:grid;gap:7px;padding:18px 20px;margin:0 0 26px;background:#fff;border:1px solid var(--line);border-left:4px solid #d41047}
 .dealer-ax-proof>span {font:500 .75rem/1.6 Consolas,monospace;color:var(--green);letter-spacing:.04em}
