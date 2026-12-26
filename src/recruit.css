@@ -1,5 +1,5 @@
 /* Recruitment: Lymo teal for shared sections and business development, Dealer AX rose for AX positions only. */
-.recruit-page{--recruit-accent:#016f69;--recruit-accent-hover:#04534f;--recruit-highlight:#83e0d0;--recruit-tint:#e7f4f1;--recruit-hover-surface:#f1faf8;--recruit-dark:#133333}
+.recruit-page{--recruit-accent:#016f69;--recruit-accent-hover:#04534f;--recruit-highlight:#83e0d0;--recruit-tint:#e7f4f1;--recruit-hover-surface:#f1faf8;--recruit-dark:#101d33}
 .recruit-page .recruit-ax-role{--recruit-accent:#c51645;--recruit-accent-hover:#971136;--recruit-highlight:#ff8faa;--recruit-tint:#fceaf0;--recruit-hover-surface:#fff9fa}
 .recruit-page .recruit-hero{background:var(--recruit-dark);color:#fff;padding:35px 0 65px}
 .recruit-page .recruit-hero .breadcrumbs{color:#dce0e4}
@@ -23,7 +23,7 @@
 .recruit-mission .text-link{color:var(--recruit-accent);border-color:var(--recruit-accent)}
 .recruit-mission-links{display:flex;flex-wrap:wrap;gap:12px 20px}
 .recruit-mission .eyebrow,.recruit-conditions .eyebrow{color:var(--recruit-accent)}
-.recruit-positions{background:#f0f5f4}
+.recruit-positions{background:#f3f4f6}
 .recruit-positions h2{margin-bottom:13px}
 .recruit-section-intro{color:var(--muted);margin:0 0 28px}
 .recruit-role-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:30px}
