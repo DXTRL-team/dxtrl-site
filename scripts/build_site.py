@@ -105,6 +105,28 @@ def json_ld(data):
     payload = json.dumps(data, ensure_ascii=False).replace('<', r'\u003c')
     return '<script type="application/ld+json">' + payload + '</script>'
 
+def illustration_filters():
+    # Select green/blue-green material accents with two soft RGB masks, then
+    # composite a graded copy over the original. Warm skin, neutrals and most
+    # yellow-green foliage remain intact; no raster assets are modified.
+    filters = []
+    palettes = (
+        ('tone-ax-rose', 'hueRotate', '205'),
+        ('tone-os-blue', 'hueRotate', '80'),
+        ('tone-lymo-teal', 'hueRotate', '25'),
+        ('tone-neutral-charcoal', 'saturate', '0.1'),
+    )
+    for key, kind, value in palettes:
+        filters.append(f'<filter id="{key}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">'
+            '<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -10 10 0 0 -0.03" result="greenMask"/>'
+            '<feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -11 0 11 0 0.35" result="tealMask"/>'
+            '<feComposite in="greenMask" in2="tealMask" operator="in" result="materialMask"/>'
+            f'<feColorMatrix in="SourceGraphic" type="{kind}" values="{value}" result="graded"/>'
+            '<feComposite in="graded" in2="materialMask" operator="in" result="gradedMaterial"/>'
+            '<feComposite in="gradedMaterial" in2="SourceGraphic" operator="over"/>'
+            '</filter>')
+    return '<svg xmlns="http://www.w3.org/2000/svg" class="illustration-filter-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>' + ''.join(filters) + '</defs></svg>'
+
 def page(path, title, description, content, active='', cta=True, body_class='', extra_head=''):
     target = OUT / path.strip('/') / 'index.html' if path != '/404.html' else OUT / '404.html'
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -120,8 +142,8 @@ def page(path, title, description, content, active='', cta=True, body_class='', 
     contact_href = '#ax-contact' if landing else '/contact/'
     contact_label = 'AI活用を相談する' if landing else 'お問い合わせ'
     head = f'''<!doctype html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="{E(description, quote=True)}"><title>{E(title)}</title><meta property="og:title" content="{E(title, quote=True)}"><meta property="og:description" content="{E(description, quote=True)}"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><link rel="icon" href="/assets/dxtrl-official.png" type="image/png"><link rel="stylesheet" href="/styles.css?v=20261125-headings"><link rel="stylesheet" href="/tech.css?v=20261226-marketing-order"><script src="/app.js?v=20261211-contact" defer></script>{analytics_tag}{extra_head}</head>
-<body class="{body_class}"><a class="skip-link" href="#main">本文へ移動</a><header class="site-header"><a class="wordmark" href="/" aria-label="DXTRL ホーム">{LOGO}</a><nav class="desktop-nav" aria-label="メインナビゲーション">{nav(active, landing=landing)}</nav><a class="header-contact" href="{contact_href}">{contact_label} <span aria-hidden="true">↗</span></a><button class="menu-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button></header><nav class="mobile-menu" id="mobile-menu" aria-label="モバイルナビゲーション" inert>{nav(active, True, landing=landing)}<p>DRIVING THE NEXT MOBILITY.</p></nav><main id="main">'''
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="{E(description, quote=True)}"><title>{E(title)}</title><meta property="og:title" content="{E(title, quote=True)}"><meta property="og:description" content="{E(description, quote=True)}"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><link rel="icon" href="/assets/dxtrl-official.png" type="image/png"><link rel="stylesheet" href="/styles.css?v=20261226-graphite"><link rel="stylesheet" href="/tech.css?v=20261226-graphite"><script src="/app.js?v=20261211-contact" defer></script>{analytics_tag}{extra_head}</head>
+<body class="{body_class}">{illustration_filters()}<a class="skip-link" href="#main">本文へ移動</a><header class="site-header"><a class="wordmark" href="/" aria-label="DXTRL ホーム">{LOGO}</a><nav class="desktop-nav" aria-label="メインナビゲーション">{nav(active, landing=landing)}</nav><a class="header-contact" href="{contact_href}">{contact_label} <span aria-hidden="true">↗</span></a><button class="menu-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button></header><nav class="mobile-menu" id="mobile-menu" aria-label="モバイルナビゲーション" inert>{nav(active, True, landing=landing)}<p>DRIVING THE NEXT MOBILITY.</p></nav><main id="main">'''
     footer = f'''</main><footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="wordmark" href="/" aria-label="DXTRL ホーム">{LOGO}</a><nav class="footer-links" aria-label="フッターナビゲーション">{nav(active)}<a href="/contact/">お問い合わせ</a><a href="/access-analysis/">アクセス解析について</a></nav><a class="back-top" href="#top" aria-label="ページの先頭へ">↑</a></div><nav class="footer-external" aria-label="主な事業・公式メディア"><a href="/dealer-ax/">Dealer AX <span aria-hidden="true">↗</span></a><a href="/service/dealer-intelligence/#dealer-os">Dealer OS <span aria-hidden="true">↗</span></a><a href="/service/Lymo/">Lymo <span aria-hidden="true">↗</span></a><a href="/service/lymo-series/">Lymoシリーズ <span aria-hidden="true">↗</span></a><a href="https://note.com/dxtrl" target="_blank" rel="noopener noreferrer">公式note <span aria-hidden="true">↗</span></a></nav><div class="footer-bottom"><span>DRIVING THE NEXT MOBILITY.</span><span>© 2026 DXTRL Inc.</span></div><p class="footer-ai-note">本サイト内の画像の一部はAIで生成しています</p></div></footer></body></html>'''
     if RECAPTCHA_ENABLED and path in ('/contact/', '/dealer-ax/'):
         content = content.replace('<form id="contact-form"', f'<form id="contact-form" data-recaptcha-site-key="{E(RECAPTCHA_SITE_KEY, quote=True)}"', 1)
@@ -266,7 +288,7 @@ def lymo_family_section(group):
 
 def lymo_catalog_card(service, group):
     children = ''.join(f'<li><a href="{service["path"]}/#{product["id"]}"><strong>{E(product["name"])}</strong><span>{E(product["summary"])}</span><b aria-hidden="true">↗</b></a></li>' for product in LYMO_PRODUCTS[group])
-    brand_class = " lymo-brand-overview" if group == "customer" else ""
+    brand_class = " lymo-brand-overview" if group == "customer" else " lymo-series-overview"
     return f'<article class="service-card lymo-catalog-card{brand_class}"><p class="eyebrow">{service["label"]}</p>{service_visual(service, card=True)}<h2>{E(service["display_name"])}</h2><p class="service-summary">{E(service["summary"])}</p><p>{E(service["description"])}</p><ul class="product-mini-list" aria-label="{E(service["display_name"], quote=True)}のサービス">{children}</ul><a class="text-link" href="{service["path"]}/">{E(service["display_name"])}を詳しく見る <span aria-hidden="true">↗</span></a></article>'
 
 def service_achievements(s):
@@ -398,7 +420,7 @@ if __name__ == '__main__':
             platform_details = lymo_family_section('dealer')
         achievements = service_achievements(s) if s['path'] != '/service/dealer-intelligence' else ''
         content = hero + f'<section class="section-pad"><div class="wrap"><div class="service-detail"><div><h2>{s["heading"]}</h2><p>{E(s["description"])}</p>{achievements}{external}</div>{photo}</div>{platform_details}{related}</div></section>'
-        page(s['path'] + '/', s['title'] + '｜DXTRL', s['description'], content, active='/service/', body_class='lymo-brand-page' if s['path'] == '/service/Lymo' else '')
+        page(s['path'] + '/', s['title'] + '｜DXTRL', s['description'], content, active='/service/', body_class='lymo-brand-page' if s['path'] == '/service/Lymo' else 'lymo-series-page' if s['path'] == '/service/lymo-series' else '')
 
     page('/404.html', 'ページが見つかりません｜DXTRL', 'お探しのページは見つかりませんでした。', '<section class="not-found wrap" id="top"><p class="eyebrow">PAGE NOT FOUND</p><h1>404<em>.</em></h1><h2>お探しのページが見つかりません。</h2><p>URLをご確認いただくか、トップページからご覧ください。</p><a class="button" href="/">トップページへ <span aria-hidden="true">↗</span></a></section>', cta=False)
     # Dealer Marketing is a standalone landing page with its own scoped visual design.
