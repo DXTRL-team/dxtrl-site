@@ -574,3 +574,49 @@ html:not(.js) .map-popup-close{display:none}
 .dealer-os-overview .ontology-reservations,
 .dealer-os-overview .ontology-reservations::before {border-color:#839fbb}
 .dealer-os-overview .ontology-response li {background:#fff;border-top-color:var(--green)}
+
+/* Lymo consumer platform: exact primary logo color #016f69
+   (from src/assets/lymo-official.png). Lymo series keeps its original
+   dealer-facing deep green and lime colors. */
+.hero-business-links [data-open-tab="tab-lymo"],
+#tab-lymo,
+.lymo-brand-overview,
+.lymo-brand-page :is(.page-hero,.service-detail,.product-family-detail) {
+  --green:#016f69;
+  --ink:#153533;
+  --muted:#456661;
+  --mint:#e7f4f1;
+  --cream:#f3f9f8;
+  --line:#c6ded9;
+  --dark:#064743;
+  --accent:#83e0d0;
+}
+.hero-business-links [data-open-tab="tab-lymo"]>span,
+.hero-business-links [data-open-tab="tab-lymo"]>b,
+.hero-business-links [data-open-tab="tab-lymo"]:hover strong {color:var(--green)}
+.hero-business-links [data-open-tab="tab-lymo"]:hover {background:var(--mint)}
+#tab-lymo {background:var(--cream);color:var(--ink)}
+#tab-lymo>span:first-child {color:var(--green)}
+#tab-lymo:hover {background:var(--mint)}
+#tab-lymo[aria-selected=true],#tab-lymo[aria-selected=true]:hover {background:var(--dark);color:#fff}
+#tab-lymo[aria-selected=true]>span:first-child {color:var(--accent)}
+#tab-lymo[aria-selected=true]::after {background:var(--accent)}
+#tab-lymo:focus-visible,.lymo-brand-overview :is(a,button,[tabindex]):focus-visible {outline-color:var(--green)}
+#panel-lymo,.lymo-catalog-card.lymo-brand-overview,
+.lymo-story.lymo-brand-overview,.lymo-brand-page .page-hero {
+  background:var(--cream);color:var(--ink);border-color:var(--line);
+}
+.lymo-catalog-card.lymo-brand-overview {border-top:3px solid var(--green)}
+.lymo-brand-overview :is(.eyebrow,.service-summary,em,.ecosystem-step-number),
+.lymo-brand-page :is(.page-hero,.service-detail,.product-family-detail) :is(.eyebrow,.service-summary,em) {color:var(--green)}
+.lymo-brand-overview .text-link,
+.lymo-brand-page :is(.service-detail,.product-family-detail) .text-link {color:var(--green);border-color:var(--line)}
+.lymo-brand-overview .text-link:hover,
+.lymo-brand-page :is(.service-detail,.product-family-detail) .text-link:hover {color:var(--dark);border-color:var(--green)}
+.lymo-brand-overview .product-card,
+.lymo-brand-page .product-family-detail .product-card {background:#fff;border-color:var(--line);border-top-color:var(--green)}
+.lymo-brand-overview .product-status,
+.lymo-brand-page .product-family-detail .product-status {border-color:var(--line);background:var(--mint)}
+.lymo-brand-overview .product-mini-list b {color:var(--green)}
+.lymo-brand-page .service-detail .button.secondary {color:var(--green);border-color:var(--green)}
+.lymo-brand-page .service-detail .button.secondary:hover {background:var(--mint)}
