@@ -77,3 +77,12 @@
   .recruit-terms div{grid-template-columns:1fr;gap:3px;padding:13px 0}
   .recruit-entry{padding:44px 0}
 }
+
+/* The recruiting roles are remote PMO and product coordination, not routine visits to dealerships. */
+.recruit-role-nav strong{overflow-wrap:anywhere}
+.recruit-scope{padding:21px 24px 22px;background:#f4f4f5;border:1px solid var(--line);border-left:3px solid var(--recruit-rose);min-width:0}
+.recruit-scope .eyebrow{color:var(--recruit-rose);margin-bottom:11px}
+.recruit-scope>div{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:13px 0;font-weight:600;font-size:.92rem;line-height:1.5}
+.recruit-scope>div:last-child{padding-bottom:0}
+.recruit-scope>div>span{color:var(--recruit-rose);font:500 .75rem/1.5 Consolas,monospace}
+@media(max-width:600px){.recruit-scope{padding:17px}.recruit-role-action .button{font-size:.8rem}}

@@ -400,7 +400,7 @@
     }
     const recruitRoles = {
       consultant: 'Dealer AXコンサルタント',
-      pdm: 'Dealer AX PdM',
+      pdm: 'Dealer AXプロダクトマネージャー',
       general: '職種の相談'
     };
     const recruitKey = new URLSearchParams(window.location.search).get('recruit');
