@@ -73,12 +73,6 @@
   ],
   "management": [
     {
-      "id": "sns-operation",
-      "name": "SNS運用機能（有料）",
-      "label": "SOCIAL",
-      "description": "ディーラーが運営するInstagramやYouTubeなどの企画・実行、日々の運用・改善を支援。自動車ディーラーやモビリティサービスに特化した実績を活かし、早い段階からインプレッション（表示回数）やフォロワー数の向上に取り組みます。"
-    },
-    {
       "id": "lymo-ex",
       "legacy_id": "lymo-closed",
       "name": "クローズ管理機能",
