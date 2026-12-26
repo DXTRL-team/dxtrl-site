@@ -1,5 +1,27 @@
 [
   {
+    "url": "https://dxtrl.com/news/20261226-website-content-update",
+    "path": "/news/20261226-website-content-update",
+    "title": "ウェブサイトコンテンツをアップデートしました",
+    "date": "2026.12.26",
+    "categories": [
+      "お知らせ"
+    ],
+    "body_html": "<p>『<a href=\"/#vision\">OUR VISION</a>』『<a href=\"/#mobility-projects\">MOBILITY PROJECT</a>』などサイト内の各種コンテンツをアップデートしました。弊社直近の取組みをわかりやすくご紹介していますので、ぜひご覧ください！</p>",
+    "body_text": "『OUR VISION』『MOBILITY PROJECT』などサイト内の各種コンテンツをアップデートしました。弊社直近の取組みをわかりやすくご紹介していますので、ぜひご覧ください！",
+    "images": [],
+    "article_links": [
+      {
+        "text": "OUR VISION",
+        "href": "/#vision"
+      },
+      {
+        "text": "MOBILITY PROJECT",
+        "href": "/#mobility-projects"
+      }
+    ]
+  },
+  {
     "url": "https://dxtrl.com/news/20261029-nexs-tokyo-visioning-voice",
     "path": "/news/20261029-nexs-tokyo-visioning-voice",
     "title": "NEXs TokyoのVISIONING VOICEに代表の佐久間が出演しました。",
