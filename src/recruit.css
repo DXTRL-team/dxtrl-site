@@ -15,6 +15,10 @@
 .recruit-hero-visual figcaption{text-align:right;margin-top:8px;font-size:.75rem;color:#b8bdc4}
 .recruit-mission-grid,.recruit-conditions-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:9%;align-items:start}
 .recruit-mission h2,.recruit-conditions h2{margin-top:15px}
+/* Keep each meaningful phrase intact at the width of the actual grid column. */
+.recruit-mission-grid>div:first-child{container-type:inline-size;min-width:0}
+.recruit-mission #recruit-mission-title{font-size:clamp(1.15rem,2.4vw,3.1rem);font-size:min(8.1cqi,3.1rem);line-height:1.55;letter-spacing:-.035em}
+#recruit-mission-title span{display:block;white-space:nowrap}
 .recruit-mission .text-link{color:var(--recruit-rose);border-color:var(--recruit-rose)}
 .recruit-positions{background:#f3f4f5}
 .recruit-positions h2{margin-bottom:13px}

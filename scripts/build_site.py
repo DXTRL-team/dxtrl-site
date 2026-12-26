@@ -339,7 +339,7 @@ if __name__ == '__main__':
     })
     page('/', 'DXTRL｜自動車ディーラー向けAI・モビリティ事業', '自動車ディーラーを、未来のモビリティインフラへ。DXTRLは現場のAI活用と既存車両の共同使用・管理から始め、L4 POV向けの車両・運行管理基盤となるDealer OSの構築を目指します。', home, extra_head=home_schema)
     page('/about/', '私たちについて｜DXTRL', 'DXTRLの使命、社名の由来、創業メンバーと会社概要。ディーラーの車両・整備・顧客対応の力を生かし、地域の担い手とともに、L4 POVを地域で運用する将来の基盤を目指します。', (SRC / 'pages/about.html').read_text(), active='/about/', body_class='about-page')
-    page('/recruit/', '採用情報｜Dealer AXコンサルタント・プロダクトマネージャー｜DXTRL', 'DXTRLのDealer AX事業で、自動車ディーラーのAIによる業務改革を支援するコンサルタントとプロダクトマネージャー（業務委託）を募集します。', (SRC / 'pages/recruit.html').read_text(), active='/recruit/', cta=False, body_class='recruit-page', extra_head='<link rel="stylesheet" href="/recruit.css?v=20261226-r2">')
+    page('/recruit/', '採用情報｜Dealer AXコンサルタント・プロダクトマネージャー｜DXTRL', 'DXTRLのDealer AX事業で、自動車ディーラーのAIによる業務改革を支援するコンサルタントとプロダクトマネージャー（業務委託）を募集します。', (SRC / 'pages/recruit.html').read_text(), active='/recruit/', cta=False, body_class='recruit-page', extra_head='<link rel="stylesheet" href="/recruit.css?v=20261227-wrap">')
     page('/contact/', 'お問い合わせ｜DXTRL', 'DXTRLへのサービス導入、協業、取材などのお問い合わせ。', (SRC / 'pages/contact.html').read_text(), active='/contact/', cta=False)
 
     dealer_ax_head = '<link rel="stylesheet" href="/dealer-ax.css?v=20261226-genba-aligned-r2"><meta property="og:image" content="https://dxtrl.com/assets/photos/dealer-ax-sales.webp"><meta name="twitter:card" content="summary_large_image">'
