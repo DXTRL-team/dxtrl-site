@@ -839,3 +839,117 @@
   .ax-logo-group[aria-hidden="true"] { display:none; }
   .ax-logo-window { mask-image:none; }
 }
+
+/* Dealer AX 2026-12: campaign layout aligned with Genba AX. Scoped to this LP. */
+.dealer-ax-page { --ax-green:#c51645; --ax-deep:#151923; --ax-pale:#f3f4f7; --ax-border:#dfe1e7; --ax-muted:#505764; --dax-ink:#101521; --dax-accent:#d41047; --dax-grad:linear-gradient(108deg,#df123f 0%,#ce1160 65%,#9222aa); color:var(--dax-ink); }
+.dealer-ax-page .header-contact,.dealer-ax-page .ax-mobile-cta>a,.dealer-ax-page .ax-contact-form .ax-button { background:var(--dax-grad);border-color:transparent;border-radius:6px;color:#fff }
+.dealer-ax-page .header-contact:hover,.dealer-ax-page .ax-contact-form .ax-button:hover { background:#a71039 }
+.dealer-ax-page .dax-hero { background:radial-gradient(ellipse at 82% 15%,#293345 0%,#141a26 34%,#090d16 80%);color:#fff;isolation:isolate;border:0 }
+.dealer-ax-page .dax-hero::before { display:none }
+.dax-hero-grid { display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,5vw,72px);align-items:center;position:relative;padding-block:clamp(40px,5vw,80px); }
+.dax-hero-copy { min-width:0 }
+.dax-kicker { font-weight:700;font-size:clamp(.75rem,1.1vw,.95rem);color:#e6e7ec;line-height:1.6!important }
+.dax-brand { font-size:1.2rem;font-weight:700;margin:15px 0 10px;letter-spacing:.01em }
+.dax-brand span { color:#aeb4c1;font-size:.7rem;font-weight:400;margin-left:8px }
+.dealer-ax-page .dax-hero h1 { margin:12px 0 20px;font-size:clamp(2.4rem,4.4vw,4.2rem);line-height:1.32;letter-spacing:-.045em;color:#fff;font-weight:800 }
+.dealer-ax-page .dax-hero h1 em { background:var(--dax-grad);padding:0 .12em .02em;color:#fff;font-style:normal;line-height:1.2;white-space:nowrap }
+.dealer-ax-page .dax-hero h1 em::after { display:none }
+.dax-lead { font-size:clamp(1rem,1.55vw,1.35rem);font-weight:700;line-height:1.6!important }
+.dax-description { margin:8px 0 20px;font-size:1rem;line-height:1.8!important;color:#e4e6ed;max-width:42em }
+.dax-hero-proof { padding:15px 17px;border:1px solid #ffffff35;background:#ffffff0d;border-left:3px solid #fa416e;border-radius:4px;font-size:.9rem;display:grid;gap:3px;line-height:1.55 }
+.dax-hero-proof>span { color:#ff98b2;font-size:.75rem;font-weight:700 }
+.dax-hero-proof>strong { font-size:clamp(1rem,1.45vw,1.27rem);line-height:1.55;color:#fff }
+.dax-hero-proof p { color:#e7e9ee;line-height:1.55!important }
+.dax-hero-proof small { color:#c5c9d2;font-size:.68rem;line-height:1.5 }
+.dax-hero-proof a { color:#fff;font-size:.78rem;text-decoration:underline;text-underline-offset:3px;width:max-content;font-weight:700 }
+.dax-actions { display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px }
+.dax-button { display:inline-flex;justify-content:center;align-items:center;gap:10px;min-height:48px;padding:12px 20px;line-height:1.5;color:#fff;background:var(--dax-grad);font-weight:700;font-size:.94rem;border-radius:6px;text-decoration:none;transition:filter .2s,transform .2s }
+.dax-button:hover { color:#fff;filter:brightness(1.1);transform:translateY(-2px) }
+.dax-button.dax-secondary { color:var(--dax-ink);background:#fff;border:1px solid #b9bfca }
+.dax-button.dax-secondary:hover { color:var(--dax-accent) }
+.dax-hero-visual { min-width:0;position:relative;border-radius:10px;overflow:hidden;background:#202838;border:1px solid #ffffff20;box-shadow:0 16px 50px #0005;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;min-height:380px }
+.dax-hero-visual>img { position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%; }
+.dax-hero-visual::before { position:absolute;content:"";inset:0;z-index:1;background:linear-gradient(0deg,#080d18e6 0%,#10152146 40%,transparent 70%) }
+.dax-hero-caption { z-index:2;position:relative;padding:32px 25px 18px;display:grid;gap:8px }
+.dax-hero-caption span { font-size:.72rem;color:#ffc2d1;letter-spacing:.08em;font-weight:700 }
+.dax-hero-caption strong { color:#fff;font-size:clamp(1.4rem,2.2vw,2.15rem);line-height:1.45 }
+.dax-hero-caption small { color:#e7e9ee;font-size:.7rem }
+.dax-hero-tags { z-index:2;position:relative;display:flex;gap:8px;flex-wrap:wrap;padding:0 25px 22px }
+.dax-hero-tags span { font-size:.72rem;line-height:1.4;border:1px solid #ffffff5b;padding:5px 8px;border-radius:3px;background:#10152178 }
+.dealer-ax-page .dax-section { padding-block:clamp(48px,6vw,88px); }
+.dealer-ax-page .dax-section h2 { font-size:clamp(1.8rem,3.1vw,2.95rem);line-height:1.45;letter-spacing:-.035em;margin:0 0 16px }
+.dax-eyebrow,.dax-label { color:#b6143d;font-size:.78rem;font-weight:700;letter-spacing:.065em;margin:0 0 12px;line-height:1.5!important }
+.dax-label { letter-spacing:normal;font-size:.84rem }
+.dax-section-lead { max-width:850px;font-size:1rem;color:var(--ax-muted);margin-bottom:26px }
+.dax-two { display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:5%;align-items:center }
+.dax-two p:not(.dax-label) { margin-top:13px;color:var(--ax-muted);font-size:.95rem }
+.dax-image { margin:0 }
+.dax-image img { width:100%;display:block;object-fit:cover;border-radius:8px;aspect-ratio:620/411 }
+.dax-image figcaption { margin-top:8px;font-size:.7rem;color:var(--ax-muted) }
+.dax-cards { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:28px }
+.dax-cards article { border:1px solid var(--ax-border);border-radius:8px;overflow:hidden;background:#fff;padding:24px;min-width:0; }
+.dax-cards article h3 { margin:7px 0 8px;font-size:1.18rem;line-height:1.6;letter-spacing:-.02em;color:var(--dax-ink) }
+.dax-cards article small { color:#b6143d;font-weight:700;font-size:.75rem;letter-spacing:.035em }
+.dax-cards article p { font-size:.9rem;color:var(--ax-muted);line-height:1.8!important }
+.dax-note { margin-top:16px;line-height:1.7!important;font-size:.75rem;color:var(--ax-muted) }
+.dax-midcta { display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:25px;padding:18px 22px;border:1px solid #dfe1e7;border-radius:8px;background:#f3f5f8 }
+.dax-midcta strong { font-size:1rem;line-height:1.6 }
+.dax-wash { background:#f3f5f8 }
+.dax-compare { display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:25px }
+.dax-compare article { padding:24px 26px;background:#fff;border:1px solid #d7dce4;border-radius:8px;min-width:0 }
+.dax-compare article span { font-size:.79rem;font-weight:700;color:#5a6374 }
+.dax-compare h3 { margin:8px 0 12px;font-size:1.25rem;line-height:1.5 }
+.dax-compare p,.dax-compare li { font-size:.92rem;line-height:1.8!important }
+.dax-compare ol { margin:16px 0 0;padding-left:24px }
+.dax-compare-next { background:#171c29!important;color:#fff;border-color:#171c29!important }
+.dax-compare-next h3 { color:#fff }
+.dax-compare-next span { color:#ff9eb7!important }
+.dax-capability article { border-top:3px solid #cc1748 }
+.dax-depts article { padding:0 }
+.dax-depts article>img { display:block;width:100%;aspect-ratio:16/9;object-fit:cover }
+.dax-depts article>div { padding:17px 20px 22px }
+.dax-calc { display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;background:#f6edf1;border-radius:8px;padding:25px;margin-top:18px }
+.dax-calc>div:last-child { border-left:1px solid #d9bcc9;padding-left:30px }
+.dax-calc h3 { font-size:1.2rem;line-height:1.5 }
+.dax-calc p:not(.dax-label) { color:#525561;font-size:.9rem }
+.dax-calc strong { color:#b6143d;font-size:clamp(1.65rem,3vw,2.65rem);line-height:1.45;font-weight:800 }
+.dax-calc strong span { font-size:.7em }
+.dax-guide { background:#f3f5f8 }
+.dax-guide-grid { display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:10%;align-items:center }
+.dax-guide-cover { aspect-ratio:3/4;max-width:220px;justify-self:center;width:100%;background:#161b25;border-top:7px solid #d41047;color:white;box-shadow:12px 14px 0 #c6cbd4,0 15px 30px #181b3526;padding:18px;display:flex;flex-direction:column;gap:10px;justify-content:center }
+.dax-guide-cover span { font-weight:800;font-size:1.1rem }
+.dax-guide-cover strong { font-size:clamp(1.4rem,2.75vw,2rem);line-height:1.35 }
+.dax-guide-cover small { font-size:.7rem;color:#e7e9ed }
+.dax-guide-cover b { margin-top:auto;font-size:.7rem;color:#ff9eb7 }
+.dealer-ax-page .ax-section-head { margin-bottom:28px }
+.dealer-ax-page .ax-heading-row { margin-bottom:30px }
+.dealer-ax-page .ax-section:not(.dax-section) { padding-block:clamp(48px,6vw,84px) }
+.dealer-ax-page .ax-team,.dealer-ax-page .ax-contact-copy,.dealer-ax-page .ax-future,.dealer-ax-page .ax-outcomes,.dealer-ax-page .ax-partners { background:#fff;color:var(--dax-ink) }
+.dealer-ax-page .ax-contact { background:#f3f5f8 }
+.dealer-ax-page .ax-contact-copy { background:transparent }
+.dealer-ax-page .ax-contact-copy h2,.dealer-ax-page .ax-contact-copy p,.dealer-ax-page .ax-contact-copy .ax-eyebrow,.dealer-ax-page .ax-contact-copy a,.dealer-ax-page .ax-contact-phone span { color:var(--dax-ink) }
+.dealer-ax-page .ax-contact-copy em { color:var(--dax-accent) }
+.dealer-ax-page .ax-mobile-cta { background:#f8f9fbf5 }
+.dealer-ax-page .dax-button:focus-visible,.dealer-ax-page .dax-hero-proof a:focus-visible { outline:3px solid #757ce6;outline-offset:3px }
+@media(max-width:900px){.dax-hero-grid{gap:25px}.dax-hero-visual{min-height:320px}.dax-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .dax-hero-grid{display:flex;flex-direction:column;align-items:stretch;gap:20px;padding-block:24px 26px}
+ .dax-kicker{font-size:.74rem}.dax-brand{font-size:.95rem;margin:9px 0 6px}
+ .dealer-ax-page .dax-hero h1{font-size:clamp(2rem,8vw,3rem);line-height:1.3;margin:8px 0 12px}
+ .dax-lead{font-size:1rem}.dax-description{font-size:.87rem;margin:6px 0 13px;line-height:1.65!important}
+ .dax-hero-proof{padding:11px 12px;gap:3px;font-size:.79rem}.dax-hero-proof>strong{font-size:.96rem}
+ .dax-hero-proof small{font-size:.64rem}.dax-actions{gap:8px;margin-top:13px}
+ .dax-actions .dax-button{flex:1 1 100%;padding:12px 15px;font-size:.87rem;min-height:44px}
+ .dax-hero-visual{min-height:168px;height:190px}.dax-hero-caption{padding:15px 14px 7px;gap:3px}.dax-hero-caption strong{font-size:1.16rem}.dax-hero-caption small{font-size:.64rem}.dax-hero-tags{padding:0 14px 13px;gap:5px}.dax-hero-tags span{font-size:.62rem;padding:4px 6px}
+ .dax-two,.dax-compare,.dax-guide-grid{grid-template-columns:1fr;gap:16px}
+ .dealer-ax-page .dax-section h2{font-size:clamp(1.6rem,6.7vw,2.25rem);line-height:1.4;margin-bottom:12px}
+ .dax-cards{grid-template-columns:1fr;gap:10px;margin-top:18px}.dax-cards article{padding:17px}
+ .dax-cards article h3{font-size:1.08rem;margin:3px 0 5px}.dax-cards article p,.dax-section-lead{font-size:.88rem}
+ .dax-depts article{padding:0;display:grid;grid-template-columns:100px minmax(0,1fr);align-items:stretch}
+ .dax-depts article>img{height:100%;min-height:115px;aspect-ratio:auto}.dax-depts article>div{padding:12px 13px}
+ .dax-compare article{padding:18px}.dax-compare h3{font-size:1.13rem}.dax-compare p,.dax-compare li{font-size:.88rem}
+ .dax-midcta{flex-direction:column;align-items:stretch;padding:15px;gap:10px}.dax-midcta .dax-button{width:100%;font-size:.87rem}
+ .dax-calc{grid-template-columns:1fr;gap:12px;padding:18px}.dax-calc>div:last-child{padding:12px 0 0;border-left:0;border-top:1px solid #d9bcc9}
+ .dax-guide-cover{display:none}
+}
+@media(prefers-reduced-motion:reduce){.dax-button:hover{transform:none}}

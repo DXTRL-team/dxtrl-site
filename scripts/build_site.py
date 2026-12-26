@@ -92,7 +92,7 @@ def article_html(value):
 def nav(active, mobile=False, landing=False):
     items = [('/#vision', '私たちのビジョン'), ('/service/', '事業紹介'), ('/news/', 'ニュース'), ('/about/', '私たちについて')]
     if landing:
-        items = [('#ax-process', '支援内容'), ('#ax-team', 'チーム'), ('#ax-approach', '選ばれる理由'), ('#ax-services', '部門別支援例'), ('#ax-case', '取組事例')]
+        items = [('#ax-case', '支援事例'), ('#ax-approach', 'AI活用'), ('#ax-services', '部門別活用'), ('#ax-process', '支援内容'), ('#ax-team', 'チーム')]
     if mobile:
         items.append(('#ax-contact', 'AI活用を相談する') if landing else ('/contact/', 'お問い合わせ'))
     return ''.join(f'<a href="{url}"' + (' aria-current="page"' if active == url else '') + '>' + (f'<small>0{i}</small>' if mobile else '') + E(label) + '</a>' for i, (url, label) in enumerate(items, 1))
@@ -318,17 +318,17 @@ if __name__ == '__main__':
     page('/about/', '私たちについて｜DXTRL', 'DXTRLの使命、社名の由来、創業メンバーと会社概要。ディーラーの車両・整備・顧客対応の力を生かし、地域の担い手とともに、L4 POVを地域で運用する将来の基盤を目指します。', (SRC / 'pages/about.html').read_text(), active='/about/', body_class='about-page')
     page('/contact/', 'お問い合わせ｜DXTRL', 'DXTRLへのサービス導入、協業、取材などのお問い合わせ。', (SRC / 'pages/contact.html').read_text(), active='/contact/', cta=False)
 
-    dealer_ax_head = '<link rel="stylesheet" href="/dealer-ax.css?v=20261021-support-r1"><meta property="og:image" content="https://dxtrl.com/assets/illustrations/dealer-ax.webp"><meta name="twitter:card" content="summary_large_image">'
+    dealer_ax_head = '<link rel="stylesheet" href="/dealer-ax.css?v=20261226-genba-aligned-r1"><meta property="og:image" content="https://dxtrl.com/assets/photos/dealer-ax-sales.webp"><meta name="twitter:card" content="summary_large_image">'
     dealer_ax_schema = {
         '@context': 'https://schema.org', '@type': 'Service', 'name': 'Dealer AX',
         'serviceType': '自動車ディーラー向けAI導入・開発支援',
-        'description': '既存AI・業務支援ツール・個別開発を組み合わせ、業務改善から創出時間の活用、経営者AIによる意思決定まで支援します。',
+        'description': '自動車ディーラー向けにChatGPTなどの既存AI・業務支援ツール・個別開発を組み合わせ、業務内製化、業務改善から経営の意思決定まで支援します。',
         'url': 'https://dxtrl.com/dealer-ax/',
         'provider': {'@type': 'Organization', '@id': ORG_ID, 'name': '株式会社DXTRL', 'url': SITE_URL + '/'},
         'areaServed': {'@type': 'Country', 'name': 'Japan'}
     }
     dealer_ax_head += json_ld(dealer_ax_schema)
-    page('/dealer-ax/', 'Dealer AX｜自動車ディーラー向けAI導入・開発支援｜DXTRL', '顧客と現場の感動につながるAI活用を。ChatGPT・Claudeなどの既存AIと業務支援ツールを組み合わせ、投資対効果を追求。現場の業務改善から、高度なAIオーケストレーションによる経営者の意思決定までDXTRLが支援します。', (SRC / 'pages/dealer-ax.html').read_text(), cta=False, body_class='dealer-ax-page', extra_head=dealer_ax_head)
+    page('/dealer-ax/', 'Dealer AX｜自動車ディーラー向けAI導入・開発支援｜DXTRL', '自動車ディーラー・販売会社向けのAI導入・業務内製化支援。ChatGPTを活用し、販売、整備、管理、経営の業務改善を導入・開発・運用まで支援します。', (SRC / 'pages/dealer-ax.html').read_text(), cta=False, body_class='dealer-ax-page', extra_head=dealer_ax_head)
 
     page('/access-analysis/', 'アクセス解析について｜DXTRL', 'DXTRLサイトのGoogle Analyticsの利用目的とデータの取り扱いについて。', (SRC / 'pages/access-analysis.html').read_text(), cta=False)
 
