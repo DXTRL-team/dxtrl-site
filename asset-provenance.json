@@ -669,6 +669,15 @@
           768,
           432
         ]
+      },
+      {
+        "asset": "src/assets/projects/yokohama-air-dealer.webp",
+        "sha256": "f38b4fd3aa3879f00b08478083013b8b72c917b8bd8f7cbb8631573b5e9d90e0",
+        "dimensions": [
+          1024,
+          576
+        ],
+        "description": "AI-generated illustrative view of a hypothetical Air Dealer in Yokohama; no actual facility or commitment depicted."
       }
     ],
     "existingAssets": [
@@ -677,12 +686,12 @@
         "use": "Existing local-partner photograph presented as a generic mobility usage image, not documentary evidence of the Akimo project."
       },
       {
-        "asset": "src/assets/video/hero-shikoku-mobility-20261207-v9.mp4",
-        "use": "Existing Shikoku-inspired concept film, not a depiction of operational public rideshare."
-      },
-      {
         "asset": "src/assets/video/future-concept-20261001.mp4",
         "use": "Moved existing website regional mobility concept film to Local Partner detail page."
+      },
+      {
+        "asset": "src/assets/video/shikoku-adventure-v7-web.mp4",
+        "use": "Existing 2026-12-15 Lymo Adventure Shikoku V7, original complete 94-second sequence, web-optimized silent playback; source file Lymo_Adventure_Shikoku_v7_Mobile.mp4. Mock LM listing and generated scenes are conceptual only."
       }
     ]
   }

@@ -301,6 +301,23 @@
       ],
       "presentation": "Concept only; no commercial launch, manufacturer endorsement, or location commitment.",
       "review": "Approved edit: original 590 frames are unchanged, with a separate commercial-facility shot added; web encoding optimized for delivery."
+    },
+    {
+      "name": "shikoku-adventure-v7-web",
+      "source": "Lymo_Adventure_Shikoku_v7_Mobile.mp4 (2026-12-15 approved version shared for discussion)",
+      "file": "src/assets/video/shikoku-adventure-v7-web.mp4",
+      "sha256": "a7832c24b72cd0bfd5cf2622b9984b29adc215f46916cacbc2f3351910b2d5bb",
+      "poster": "src/assets/video/shikoku-adventure-v7-web-poster.jpg",
+      "posterSha256": "7ee92be64b09fcb467eb5136f74969becb30b9de07880bb1a7028bce27c344d9",
+      "sourceSha256": "f0f75f002ef774bf0e1b1e13f6d0e9bc379a73b7f8a7783c17cf0bbb8c109665",
+      "durationSeconds": 94,
+      "dimensions": [
+        854,
+        480
+      ],
+      "hasAudio": false,
+      "webEncoding": "H.264, yuv420p, web-optimized muted playback; complete original sequence, no new footage",
+      "presentation": "Concept only. LM listing is a mock for illustration; no operational service, commercial launch or partnership commitment implied."
     }
   ]
 }

@@ -142,7 +142,7 @@ def page(path, title, description, content, active='', cta=True, body_class='', 
     contact_href = '#ax-contact' if landing else '/contact/'
     contact_label = 'AI活用を相談する' if landing else 'お問い合わせ'
     head = f'''<!doctype html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="{E(description, quote=True)}"><title>{E(title)}</title><meta property="og:title" content="{E(title, quote=True)}"><meta property="og:description" content="{E(description, quote=True)}"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><link rel="icon" href="/assets/dxtrl-official.png" type="image/png"><link rel="stylesheet" href="/styles.css?v=20261226-mobility-projects"><link rel="stylesheet" href="/tech.css?v=20261226-mobility-projects"><script src="/app.js?v=20261211-contact" defer></script>{analytics_tag}{extra_head}</head>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="{E(description, quote=True)}"><title>{E(title)}</title><meta property="og:title" content="{E(title, quote=True)}"><meta property="og:description" content="{E(description, quote=True)}"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><link rel="icon" href="/assets/dxtrl-official.png" type="image/png"><link rel="stylesheet" href="/styles.css?v=20261226-mobility-film"><link rel="stylesheet" href="/tech.css?v=20261226-mobility-film"><script src="/app.js?v=20261211-contact" defer></script>{analytics_tag}{extra_head}</head>
 <body class="{body_class}">{illustration_filters()}<a class="skip-link" href="#main">本文へ移動</a><header class="site-header"><a class="wordmark" href="/" aria-label="DXTRL ホーム">{LOGO}</a><nav class="desktop-nav" aria-label="メインナビゲーション">{nav(active, landing=landing)}</nav><a class="header-contact" href="{contact_href}">{contact_label} <span aria-hidden="true">↗</span></a><button class="menu-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button></header><nav class="mobile-menu" id="mobile-menu" aria-label="モバイルナビゲーション" inert>{nav(active, True, landing=landing)}<p>DRIVING THE NEXT MOBILITY.</p></nav><main id="main">'''
     footer = f'''</main><footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="wordmark" href="/" aria-label="DXTRL ホーム">{LOGO}</a><nav class="footer-links" aria-label="フッターナビゲーション">{nav(active)}<a href="/contact/">お問い合わせ</a><a href="/access-analysis/">アクセス解析について</a></nav><a class="back-top" href="#top" aria-label="ページの先頭へ">↑</a></div><nav class="footer-external" aria-label="主な事業・公式メディア"><a href="/dealer-ax/">Dealer AX <span aria-hidden="true">↗</span></a><a href="/service/dealer-intelligence/#dealer-os">Dealer OS <span aria-hidden="true">↗</span></a><a href="/service/Lymo/">Lymo <span aria-hidden="true">↗</span></a><a href="/service/lymo-series/">Lymoシリーズ <span aria-hidden="true">↗</span></a><a href="https://note.com/dxtrl" target="_blank" rel="noopener noreferrer">公式note <span aria-hidden="true">↗</span></a></nav><div class="footer-bottom"><span>DRIVING THE NEXT MOBILITY.</span><span>© 2026 DXTRL Inc.</span></div><p class="footer-ai-note">本サイト内の画像の一部はAIで生成しています</p></div></footer></body></html>'''
     if RECAPTCHA_ENABLED and path in ('/contact/', '/dealer-ax/'):
@@ -176,7 +176,7 @@ def service_visual(s, card=False):
         'lymo-service-card.webp': ('緑に囲まれた白い車と二人の実写写真に、白いLymoロゴを重ねたビジュアル', '', 1008, 567),
         'lymo-day.webp': ('Lymoの撮影より、車のそばで会話する二人', '現場から、移動の新しい可能性へ。', 1800, 1200),
         'dealer-neutral.webp': ('自動車販売店の外観イメージ', '現場から、移動の新しい可能性へ。', 1200, 600),
-        'local-partner.webp': ('公園の道でCC01-Tに乗る女性。Lymo Local Partnerの実写写真', 'CC01-Tを活用した、地域の移動イメージ。', 1800, 1200),
+        'local-partner.webp': ('公園の道でCC01-Tに乗る女性。地域モビリティの実写写真', 'CC01-Tを活用した、地域の移動イメージ。', 1800, 1200),
         'dtf-ai-native.webp': ('地域の移動を支えるAIネイティブなディーラーの構想イメージ', 'AIネイティブなディーラーの構想イメージ', 1672, 941),
     }
     photo = 'lymo-service-card.webp' if card and s['path'] == '/service/Lymo' else s['photo']
@@ -315,7 +315,7 @@ if __name__ == '__main__':
         '/service/dealer-intelligence': ('Dealer AX / Dealer OS', 'DEALER INTELLIGENCE', 'いまの現場から、未来の車両・運行管理へ。', 'dealer-neutral.webp'),
         '/service/lymo-series': ('Lymoシリーズ', '04 / DEALER SOLUTIONS', '営業・車両・顧客接点を、店舗の力に。', 'dealer-neutral.webp'),
         '/service/dtf': ('Dealer Transformation Fund', '06 / HANDS-ON / 準備中', 'ディーラーの、その先をともに。', 'dtf-ai-native.webp'),
-        '/service/x-iuiE4-': ('Lymo Local Partner', 'MOBILITY PROJECT', '地域に、新しい移動の選択肢を。', 'local-partner.webp'),
+        '/service/x-iuiE4-': ('地域モビリティ開発プロジェクト', 'MOBILITY PROJECT', '地域に、新しい移動の選択肢を。', 'local-partner.webp'),
         '/service/lymo-agent': ('Lymoキャリア', '07 / CAREERS', 'あなたらしく働ける<br>ディーラーを見つけよう。', 'lymo-agent.webp')
     }
     for s in services:
@@ -395,7 +395,7 @@ if __name__ == '__main__':
     page('/service/', '事業紹介｜DXTRL', 'Dealer AX、Dealer Marketing、Lymo、トップセールスマンAI・Lymo Fleet・Lymo CircleのLymoシリーズ、L4 POV向けFMSを目指すDealer OSなど、自動車ディーラーを支える事業をご紹介します。', service_content, active='/service/')
     for s in services:
         subtitle = s.get('hero_subtitle') or s['title'].split('|', 1)[-1].strip()
-        hero = f'<section class="page-hero" id="top"><div class="wrap">{breadcrumbs("SERVICE", ("/service/", "BUSINESS"))}<p class="eyebrow">{s["label"]}</p><h1>{E(s["display_name"])}</h1><p class="intro">{E(subtitle)}</p></div></section>'
+        hero = f'<section class="page-hero" id="top"><div class="wrap">{breadcrumbs("PROJECT", ("/#mobility-projects", "MOBILITY PROJECT")) if s["path"] == "/service/x-iuiE4-" else breadcrumbs("SERVICE", ("/service/", "BUSINESS"))}<p class="eyebrow">{s["label"]}</p><h1>{E(s["display_name"])}</h1><p class="intro">{E(subtitle)}</p></div></section>'
         external = ''
         if s['external_url']:
             external_label = s.get('external_label') or '公式サービスサイトへ'
