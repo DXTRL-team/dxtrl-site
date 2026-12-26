@@ -685,3 +685,39 @@ html:not(.js) .map-popup-close{display:none}
 .lymo-brand-page img[src*="/illustrations/lymo-"] {filter:url("#tone-lymo-teal")}
 img[src*="/photos/dtf-ai-native.webp"] {filter:saturate(.67)}
 img[src*="/photos/lymo-agent.webp"] {filter:url("#tone-neutral-charcoal") saturate(.85)}
+
+/* Regional mobility projects: distinct from the business catalogue. */
+.mobility-projects{background:#f9fafb;border-top:1px solid var(--line)}
+.mobility-projects-heading{grid-template-columns:1fr 1.08fr;align-items:center;margin-bottom:30px}
+.mobility-projects-heading h2{line-height:1.42;color:var(--ink)}
+.mobility-projects-heading .project-lead{margin-top:16px;color:#016f69;font-size:1.05rem;font-weight:600}
+.mobility-projects-heading>p{font-size:1rem;line-height:2;color:#3e4146}
+.project-modalities{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 34px}
+.project-modalities span{border:1px solid #c8ddda;background:#edf8f6;color:#016f69;font-size:.82rem;font-weight:600;padding:7px 15px;border-radius:3px}
+.mobility-project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.mobility-project-card{display:flex;flex-direction:column;min-width:0;background:white;border:1px solid var(--line);overflow:hidden}
+.project-media{position:relative;background:#e7e9ea;overflow:hidden}
+.project-media img,.project-media .film-frame{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:0}
+.project-media .film-frame{width:100%;padding:0;min-height:0}
+.project-media .film-frame video{width:100%;height:100%;object-fit:cover}
+.project-media>figcaption{position:absolute;top:9px;left:9px;max-width:calc(100% - 18px);background:rgba(27,28,31,.82);color:#fff;padding:4px 8px;font-size:.69rem;line-height:1.4}
+.project-media .film-control{right:10px;bottom:10px;font-size:.75rem;padding:7px 12px}
+.project-card-body{display:flex;flex:1;flex-direction:column;padding:21px 22px 23px;gap:12px}
+.project-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:.72rem;font-weight:700;letter-spacing:.04em;color:#00665f;line-height:1.5}
+.project-status{font-size:.7rem;letter-spacing:0;padding:3px 7px;background:#e5f4f0;color:#016f69;white-space:nowrap}
+.project-status.planned{background:#eff0f2;color:#45464b}
+.project-card-body h3{font-size:1.15rem;line-height:1.55;letter-spacing:-.025em;color:var(--ink);overflow-wrap:anywhere}
+.project-card-body p{font-size:.875rem;line-height:1.85;color:#53565b}
+.project-type{border-top:1px solid var(--line);padding-top:11px;margin-top:auto;color:#016f69;font-size:.76rem;font-weight:600}
+.project-card-body .text-link{font-size:.78rem;align-self:flex-start}
+.project-disclaimer{margin-top:22px;color:var(--muted);font-size:.75rem;line-height:1.7}
+.mobility-project-footer{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:44px;padding:26px 30px;background:#eaf4f2;border-left:4px solid #016f69}
+.mobility-project-footer h3{font-size:1.3rem;margin:5px 0;color:var(--ink)}
+.mobility-project-footer p{font-size:.875rem}
+.mobility-project-footer .eyebrow,.mobility-project-footer .text-link{color:#016f69}
+.mobility-project-index-callout{margin-top:65px}
+.local-partner-film-section{margin:60px 0 45px}
+.local-partner-film-section h2{margin-bottom:20px}
+@media(min-width:901px){.business-more{grid-template-columns:repeat(3,minmax(0,1fr))}.supporting-services.catalog-service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.mobility-project-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.mobility-projects-heading{grid-template-columns:1fr;gap:20px}}
+@media(max-width:600px){.mobility-project-grid{grid-template-columns:1fr;gap:18px}.project-card-body{padding:18px 19px}.project-modalities{gap:7px;margin-bottom:24px}.project-modalities span{padding:5px 10px;font-size:.75rem}.mobility-project-footer{align-items:flex-start;flex-direction:column;padding:20px;margin-top:30px;gap:10px}.local-partner-film-section{margin:40px 0 30px}}

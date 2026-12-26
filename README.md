@@ -377,7 +377,7 @@ Dealer AXの共創事例セクションは、社名・内部の部門構成・�
 
 ### Lymo / Lymoシリーズの事業構成（2026年10月26日）
 
-主な事業は、01 Dealer AX、02 Dealer OS、03 Lymo、04 Lymoシリーズです。05〜07のDealer Transformation Fund、Lymo Local Partner、Lymoキャリアを含め、7つの事業・サービス群として案内しています。
+主な事業は、01 Dealer AX、02 Dealer OS、03 Lymo、04 Lymoシリーズです。05〜07のDealer Marketing、Dealer Transformation Fund、Lymoキャリアを含め、7つの事業・サービス群として案内しています。
 
 - **Lymo**：シェアカープラットフォームの下に、Lymo Cars（新車購入比較）、Lymo Pass（回数券）、Lymo Plus（オーナー招待制シェア）を掲載。
 - **Lymoシリーズ**：Lymo Ex（限定公開）、Lymo Sales（販売支援）、Lymo Fleet（統合車両管理）、Lymo Circle（コミュニティ運営）を掲載。Exと各機能を組み合わせる関係も説明。
