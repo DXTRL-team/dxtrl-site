@@ -620,3 +620,10 @@ html:not(.js) .map-popup-close{display:none}
 .lymo-brand-overview .product-mini-list b {color:var(--green)}
 .lymo-brand-page .service-detail .button.secondary {color:var(--green);border-color:var(--green)}
 .lymo-brand-page .service-detail .button.secondary:hover {background:var(--mint)}
+
+/* Keep the full English business names readable and the titles aligned
+   when the four-column tab row or a small two-column phone row wraps. */
+.business-tab>span:first-child {max-width:100%;white-space:normal;overflow-wrap:normal}
+@media (min-width:821px) and (max-width:1100px), (max-width:430px) {
+  .business-tab>span:first-child {min-height:3.2em;line-height:1.6}
+}
