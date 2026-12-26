@@ -413,7 +413,7 @@ if __name__ == '__main__':
 <section id="dealer-os" class="dealer-os-overview"><p class="eyebrow">02 / OPERATING SYSTEM</p><h2>Dealer OS</h2><h3>L4 POVの運用を支える、将来のFMSへ</h3>{dealer_os_diagram()}<p>Dealer OS（ディーラーOS）は、L4 POV（自家用車を対象とするレベル4自動運転）のフリートマネジメントシステム（FMS）を目指す、ディーラーの将来の基幹システムです。車両の予定・状態と地域での運行を一体で管理する構想です。</p>
 <p>出発点は、いま人が運転する車の共同使用を支えるLymoと、車両・利用予定を管理するLymo Fleet。試乗・代車・販売など本来の用途を優先し、どの車を、いつ、どの用途に使えるかを把握する運用を積み重ねます。</p>
 <p>その経験をもとに、地域の運行主体と、運行計画、整備・充電、車両の引き渡し、異常時の現場対応をつないで管理する仕組みへ。走行を制御する自動運転技術と連携しながら、車両を地域で使い続けるための事業運営側を支えることを目指します。</p>
-<p>顧客・車両・店舗の関係と、「点検中の車は貸し出せない」といった業務ルールを整理した「現場の共通地図」がOntology（オントロジー）です。関係と判断ルールをモデル化し、人とAIが同じ前提で考えられるこの土台は、FMSを構築する重要な要素です。整備の遅れから影響する予約をたどり、代替車と担当者を確認する判断を支えます。</p><div class="tags"><span>車両・予定管理</span><span>地域の運行</span><span>L4 POV向けFMS構想</span></div><a class="text-link" href="/#ontology">車両と業務をつなぐ仕組みを見る <span aria-hidden="true">↗</span></a></section></div>'''
+<p>顧客・車両・店舗の関係と、「点検中の車は貸し出せない」といった業務ルールを整理した「現場の共通地図」がOntology（オントロジー）です。関係と判断ルールをモデル化し、人とAIが同じ前提で考えられるこの土台は、FMSを構築する重要な要素です。整備の遅れから影響する予約をたどり、代替車と担当者を確認する判断を支えます。</p><div class="tags"><span>車両・予定管理</span><span>地域の運行</span><span>L4 POV向けFMS構想</span></div></section></div>'''
         if s['path'] == '/service/Lymo':
             platform_details = lymo_family_section('customer')
         elif s['path'] == '/service/lymo-series':
