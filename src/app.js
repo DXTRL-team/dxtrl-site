@@ -401,6 +401,7 @@
     const recruitRoles = {
       consultant: 'Dealer AXコンサルタント',
       pdm: 'Dealer AXプロダクトマネージャー',
+      'mobility-bizdev': 'モビリティ事業開発マネージャー',
       general: '職種の相談'
     };
     const recruitKey = new URLSearchParams(window.location.search).get('recruit');
@@ -413,7 +414,11 @@
       const company = contactForm.elements.namedItem('company');
       if (company) company.placeholder = '個人の方は「個人」とご記入ください';
       const message = contactForm.elements.namedItem('message');
-      if (message) message.placeholder = 'これまでのご経験、AI活用・開発経験、希望する参画時期や稼働の目安をお知らせください。';
+      if (message) message.placeholder = recruitKey === 'mobility-bizdev'
+        ? 'これまでの事業開発・プロジェクト推進経験、モビリティへの関心、希望する参画時期や稼働の目安をお知らせください。'
+        : recruitKey === 'general'
+          ? 'ご希望の職種、これまでのご経験、希望する参画時期や稼働の目安をお知らせください。'
+          : 'これまでのご経験、AI活用・開発経験、希望する参画時期や稼働の目安をお知らせください。';
     }
     const status = contactForm.querySelector('[data-form-status]');
     const submit = contactForm.querySelector('button[type="submit"]');
