@@ -398,6 +398,23 @@
         ? '検討車種、販売店、希望納期、お見積もりの有無などをお知らせください。'
         : '査定したい車種・グレード、新車購入か保有車の売却か、知りたいことをお知らせください。';
     }
+    const recruitRoles = {
+      consultant: 'Dealer AXコンサルタント',
+      pdm: 'Dealer AX PdM',
+      general: '職種の相談'
+    };
+    const recruitKey = new URLSearchParams(window.location.search).get('recruit');
+    const recruitRole = !carsService && Object.hasOwn(recruitRoles, recruitKey) ? recruitRoles[recruitKey] : null;
+    if (recruitRole) {
+      const heading = contactForm.parentElement.querySelector('h2');
+      const note = contactForm.parentElement.querySelector('.contact-note');
+      if (heading) heading.textContent = '採用のお問い合わせ｜' + recruitRole;
+      if (note) note.textContent = 'ご経験、希望職種、対応可能な業務、稼働の目安などをお知らせください。';
+      const company = contactForm.elements.namedItem('company');
+      if (company) company.placeholder = '個人の方は「個人」とご記入ください';
+      const message = contactForm.elements.namedItem('message');
+      if (message) message.placeholder = 'これまでのご経験、AI活用・開発経験、希望する参画時期や稼働の目安をお知らせください。';
+    }
     const status = contactForm.querySelector('[data-form-status]');
     const submit = contactForm.querySelector('button[type="submit"]');
     const container = contactForm.parentElement;
@@ -432,6 +449,7 @@
       if (carsService) {
         data.message = '[Lymo Cars / ' + carsService + ']\n' + data.message;
       }
+      if (recruitRole) data.message = '[採用 / ' + recruitRole + ']\n' + data.message;
       submit.disabled = true;
       setStatus(null, '送信中です…');
       try {

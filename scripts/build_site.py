@@ -90,7 +90,7 @@ def article_html(value):
     return re.sub(r'<p>\s*</p>', '', ''.join(parser.output))
 
 def nav(active, mobile=False, landing=False):
-    items = [('/#vision', '私たちのビジョン'), ('/service/', '事業紹介'), ('/#mobility-projects', '地域プロジェクト'), ('/news/', 'ニュース'), ('/about/', '私たちについて')]
+    items = [('/#vision', '私たちのビジョン'), ('/service/', '事業紹介'), ('/#mobility-projects', '地域プロジェクト'), ('/news/', 'ニュース'), ('/about/', '私たちについて'), ('/recruit/', '採用情報')]
     if landing:
         items = [('#ax-case', '支援事例'), ('#ax-approach', 'AI活用'), ('#ax-services', '部門別活用'), ('#ax-process', '支援内容'), ('#ax-team', 'チーム')]
     if mobile:
@@ -142,7 +142,7 @@ def page(path, title, description, content, active='', cta=True, body_class='', 
     contact_href = '#ax-contact' if landing else '/contact/'
     contact_label = 'AI活用を相談する' if landing else 'お問い合わせ'
     head = f'''<!doctype html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="{E(description, quote=True)}"><title>{E(title)}</title><meta property="og:title" content="{E(title, quote=True)}"><meta property="og:description" content="{E(description, quote=True)}"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><link rel="icon" sizes="192x192" href="/assets/favicon.png" type="image/png"><link rel="stylesheet" href="/styles.css?v=20261226-mobility-film"><link rel="stylesheet" href="/tech.css?v=20261226-mobility-film"><script src="/app.js?v=20261211-contact" defer></script>{analytics_tag}{extra_head}</head>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="{E(description, quote=True)}"><title>{E(title)}</title><meta property="og:title" content="{E(title, quote=True)}"><meta property="og:description" content="{E(description, quote=True)}"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><link rel="icon" sizes="192x192" href="/assets/favicon.png" type="image/png"><link rel="stylesheet" href="/styles.css?v=20261226-mobility-film"><link rel="stylesheet" href="/tech.css?v=20261226-mobility-film"><script src="/app.js?v=20261226-recruit" defer></script>{analytics_tag}{extra_head}</head>
 <body class="{body_class}">{illustration_filters()}<a class="skip-link" href="#main">本文へ移動</a><header class="site-header"><a class="wordmark" href="/" aria-label="DXTRL ホーム">{LOGO}</a><nav class="desktop-nav" aria-label="メインナビゲーション">{nav(active, landing=landing)}</nav><a class="header-contact" href="{contact_href}">{contact_label} <span aria-hidden="true">↗</span></a><button class="menu-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button></header><nav class="mobile-menu" id="mobile-menu" aria-label="モバイルナビゲーション" inert>{nav(active, True, landing=landing)}<p>DRIVING THE NEXT MOBILITY.</p></nav><main id="main">'''
     footer = f'''</main><footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="wordmark" href="/" aria-label="DXTRL ホーム">{LOGO}</a><nav class="footer-links" aria-label="フッターナビゲーション">{nav(active)}<a href="/contact/">お問い合わせ</a><a href="/access-analysis/">アクセス解析について</a></nav><a class="back-top" href="#top" aria-label="ページの先頭へ">↑</a></div><nav class="footer-external" aria-label="主な事業・公式メディア"><a href="/dealer-ax/">Dealer AX <span aria-hidden="true">↗</span></a><a href="/service/dealer-intelligence/#dealer-os">Dealer OS <span aria-hidden="true">↗</span></a><a href="/service/Lymo/">Lymo <span aria-hidden="true">↗</span></a><a href="/service/lymo-series/">Lymoシリーズ <span aria-hidden="true">↗</span></a><a href="https://note.com/dxtrl" target="_blank" rel="noopener noreferrer">公式note <span aria-hidden="true">↗</span></a></nav><div class="footer-bottom"><span>DRIVING THE NEXT MOBILITY.</span><span>© 2026 DXTRL Inc.</span></div><p class="footer-ai-note">本サイト内の画像の一部はAIで生成しています</p></div></footer></body></html>'''
     if RECAPTCHA_ENABLED and path in ('/contact/', '/dealer-ax/'):
@@ -303,7 +303,7 @@ if __name__ == '__main__':
         shutil.rmtree(OUT)
     OUT.mkdir()
     shutil.copytree(SRC / 'assets', OUT / 'assets')
-    for file in ('styles.css', 'tech.css', 'app.js', 'analytics.js', 'dealer-ax.css'):
+    for file in ('styles.css', 'tech.css', 'app.js', 'analytics.js', 'dealer-ax.css', 'recruit.css'):
         shutil.copy2(SRC / file, OUT / file)
     (OUT / '.nojekyll').write_text('')
     ASSET_MAP = json.loads((SRC / 'content/asset-map.json').read_text())
@@ -339,6 +339,7 @@ if __name__ == '__main__':
     })
     page('/', 'DXTRL｜自動車ディーラー向けAI・モビリティ事業', '自動車ディーラーを、未来のモビリティインフラへ。DXTRLは現場のAI活用と既存車両の共同使用・管理から始め、L4 POV向けの車両・運行管理基盤となるDealer OSの構築を目指します。', home, extra_head=home_schema)
     page('/about/', '私たちについて｜DXTRL', 'DXTRLの使命、社名の由来、創業メンバーと会社概要。ディーラーの車両・整備・顧客対応の力を生かし、地域の担い手とともに、L4 POVを地域で運用する将来の基盤を目指します。', (SRC / 'pages/about.html').read_text(), active='/about/', body_class='about-page')
+    page('/recruit/', '採用情報｜Dealer AXコンサルタント・PdM｜DXTRL', 'DXTRLのDealer AX事業で、自動車ディーラーのAIによる業務改革を支援するコンサルタントとプロダクトマネージャー（業務委託）を募集します。', (SRC / 'pages/recruit.html').read_text(), active='/recruit/', cta=False, body_class='recruit-page', extra_head='<link rel="stylesheet" href="/recruit.css?v=20261226">')
     page('/contact/', 'お問い合わせ｜DXTRL', 'DXTRLへのサービス導入、協業、取材などのお問い合わせ。', (SRC / 'pages/contact.html').read_text(), active='/contact/', cta=False)
 
     dealer_ax_head = '<link rel="stylesheet" href="/dealer-ax.css?v=20261226-genba-aligned-r2"><meta property="og:image" content="https://dxtrl.com/assets/photos/dealer-ax-sales.webp"><meta name="twitter:card" content="summary_large_image">'
