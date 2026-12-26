@@ -694,5 +694,16 @@
         "use": "Existing 2026-12-15 Lymo Adventure Shikoku V7, original complete 94-second sequence, web-optimized silent playback; source file Lymo_Adventure_Shikoku_v7_Mobile.mp4. Mock LM listing and generated scenes are conceptual only."
       }
     ]
+  },
+  "recruitRemoteWork20261226": {
+    "asset": "src/assets/photos/dealer-ax-recruit-remote.webp",
+    "generatedDate": "2026-12-26",
+    "source": "AI-generated editorial illustration; no real employee, customer, project or meeting depicted.",
+    "dimensions": [
+      1280,
+      960
+    ],
+    "sha256": "8be0886a159831a05b1bf1c6185007c96179fbc663adf4d31a121f1f1b05d751",
+    "use": "Recruitment hero: remote project management and video meetings."
   }
 }
