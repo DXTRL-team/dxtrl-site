@@ -510,3 +510,67 @@ html:not(.js) .map-popup-close{display:none}
   .dealer-ax-proof {padding:15px 16px;margin-bottom:20px}
   .dealer-ax-overview .dealer-ax-cta {width:100%;justify-content:space-between}
 }
+
+/* Dealer OS: a restrained infrastructure-blue sub-brand.
+   Leave the corporate/Lymo greens and Dealer AX campaign pink intact. */
+.hero-business-links [data-open-tab="tab-os"],
+#tab-os,
+.dealer-os-overview {
+  --green:#245b9c;
+  --ink:#16263a;
+  --muted:#526578;
+  --mint:#eaf1f8;
+  --cream:#f5f8fc;
+  --line:#cbd9e8;
+  --dark:#142b49;
+  --accent:#9ecbff;
+}
+.hero-business-links [data-open-tab="tab-os"]>span,
+.hero-business-links [data-open-tab="tab-os"]>b,
+.hero-business-links [data-open-tab="tab-os"]:hover strong {color:var(--green)}
+.hero-business-links [data-open-tab="tab-os"]:hover {background:#eaf1f8}
+#tab-os {background:#f5f8fc;color:var(--ink)}
+#tab-os>span:first-child {color:var(--green)}
+#tab-os:hover {background:#eaf1f8}
+#tab-os[aria-selected=true],#tab-os[aria-selected=true]:hover {background:var(--dark);color:#fff}
+#tab-os[aria-selected=true]>span:first-child {color:var(--accent)}
+#tab-os[aria-selected=true]::after {background:#5799dd}
+#tab-os:focus-visible,.dealer-os-overview :is(a,button,[tabindex]):focus-visible {outline-color:#245b9c}
+#panel-os,.catalog-service-grid .dealer-os-overview,.service-platform-grid>.dealer-os-overview {
+  background:var(--cream);color:var(--ink);border-color:var(--line);
+}
+.catalog-service-grid .dealer-os-overview,.service-platform-grid>.dealer-os-overview {border-top:3px solid var(--green)}
+.dealer-os-overview :is(.eyebrow,.service-summary,em,.ecosystem-step-number) {color:var(--green)}
+.dealer-os-overview .text-link {color:var(--green);border-color:var(--line)}
+.dealer-os-overview .text-link:hover {color:var(--dark);border-color:var(--green)}
+.dealer-os-overview .business-illustration {background:var(--mint);border-color:var(--line)}
+.dealer-os-overview .tags span {color:var(--green);background:var(--mint);border-color:var(--line)}
+
+/* FMS diagram: blue for architecture and decisions; retain green only
+   for the intentionally distinct Lymo/Dealer AX brand areas outside it. */
+.dealer-os-overview .fms-diagram {background:var(--mint);border-color:var(--line)}
+.dealer-os-overview .fms-stage {border-color:#c2d3e7}
+.dealer-os-overview .fms-model {border-top-color:var(--green)}
+.dealer-os-overview .fms-entities span {background:var(--cream);border-color:var(--line)}
+.dealer-os-overview .fms-future {background:var(--dark);border-color:var(--dark);border-top-color:var(--accent)}
+.dealer-os-overview .fms-future>p {color:#d8e8fa}
+.dealer-os-overview .fms-decisions span {border-color:#6e92b8}
+
+/* The shared-vehicle ontology and impact example are also Dealer OS. */
+.dealer-os-overview .ontology-map,
+.dealer-os-overview .ontology-takeaway {border-color:var(--line)}
+.dealer-os-overview .ontology-node {background:var(--cream);border-color:var(--line)}
+.dealer-os-overview .ontology-people .ontology-node {background:white}
+.dealer-os-overview .ontology-vehicle {background:var(--dark);border-top-color:var(--accent)}
+.dealer-os-overview :is(.ontology-node-label,.ontology-alias>span,.ontology-vehicle>p) {color:#d8e8fa}
+.dealer-os-overview .ontology-alias {border-color:#607f9d}
+.dealer-os-overview .ontology-map figcaption {background:var(--mint)}
+.dealer-os-overview .ontology-relation::after,
+.dealer-os-overview .ontology-booking::before,
+.dealer-os-overview .ontology-people::before,
+.dealer-os-overview .ontology-people::after,
+.dealer-os-overview .ontology-car-context,
+.dealer-os-overview .ontology-car-context::before,
+.dealer-os-overview .ontology-reservations,
+.dealer-os-overview .ontology-reservations::before {border-color:#839fbb}
+.dealer-os-overview .ontology-response li {background:#fff;border-top-color:var(--green)}
