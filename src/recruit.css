@@ -1,15 +1,16 @@
-/* Dealer AX recruitment. Uses corporate graphite and the Dealer AX rose. */
-.recruit-page{--recruit-rose:#c51645;--recruit-pink:#ff8faa}
-.recruit-page .recruit-hero{background:#1c1e22;color:#fff;padding:35px 0 65px}
+/* Recruitment: Lymo teal for shared sections and business development, Dealer AX rose for AX positions only. */
+.recruit-page{--recruit-accent:#016f69;--recruit-accent-hover:#04534f;--recruit-highlight:#83e0d0;--recruit-tint:#e7f4f1;--recruit-hover-surface:#f1faf8;--recruit-dark:#133333}
+.recruit-page .recruit-ax-role{--recruit-accent:#c51645;--recruit-accent-hover:#971136;--recruit-highlight:#ff8faa;--recruit-tint:#fceaf0;--recruit-hover-surface:#fff9fa}
+.recruit-page .recruit-hero{background:var(--recruit-dark);color:#fff;padding:35px 0 65px}
 .recruit-page .recruit-hero .breadcrumbs{color:#dce0e4}
 .recruit-page .recruit-hero .breadcrumbs a:hover{color:var(--accent)}
 .recruit-hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:6%;align-items:center;padding-top:38px}
-.recruit-hero-copy .eyebrow,.recruit-entry .eyebrow{color:var(--recruit-pink)}
+.recruit-hero-copy .eyebrow,.recruit-entry .eyebrow{color:var(--recruit-highlight)}
 .recruit-hero-copy h1{font-size:clamp(1.9rem,3.65vw,3.5rem);line-height:1.42;letter-spacing:-.045em;margin:20px 0 24px}
-.recruit-hero-copy h1 em{color:var(--recruit-pink)}
+.recruit-hero-copy h1 em{color:var(--recruit-highlight)}
 .recruit-hero-copy>p:not(.eyebrow),.recruit-entry p:not(.eyebrow){color:#e0e2e5;line-height:1.95}
-.recruit-hero-link{display:inline-flex;gap:26px;align-items:center;margin-top:25px;padding:12px 0;border-bottom:1px solid var(--recruit-pink);font-size:.9rem;font-weight:600}
-.recruit-hero-link:hover{color:var(--recruit-pink)}
+.recruit-hero-link{display:inline-flex;gap:26px;align-items:center;margin-top:25px;padding:12px 0;border-bottom:1px solid var(--recruit-highlight);font-size:.9rem;font-weight:600}
+.recruit-hero-link:hover{color:var(--recruit-highlight)}
 .recruit-hero-visual{position:relative}
 .recruit-hero-visual img{width:100%;aspect-ratio:4/3;object-fit:cover}
 .recruit-hero-visual figcaption{text-align:right;margin-top:8px;font-size:.75rem;color:#b8bdc4}
@@ -19,23 +20,26 @@
 .recruit-mission-grid>div:first-child{container-type:inline-size;min-width:0}
 .recruit-mission #recruit-mission-title{font-size:clamp(1.15rem,2.4vw,3.1rem);font-size:min(8.1cqi,3.1rem);line-height:1.55;letter-spacing:-.035em}
 #recruit-mission-title span{display:block;white-space:nowrap}
-.recruit-mission .text-link{color:var(--recruit-rose);border-color:var(--recruit-rose)}
-.recruit-positions{background:#f3f4f5}
+.recruit-mission .text-link{color:var(--recruit-accent);border-color:var(--recruit-accent)}
+.recruit-mission-links{display:flex;flex-wrap:wrap;gap:12px 20px}
+.recruit-mission .eyebrow,.recruit-conditions .eyebrow{color:var(--recruit-accent)}
+.recruit-positions{background:#f0f5f4}
 .recruit-positions h2{margin-bottom:13px}
 .recruit-section-intro{color:var(--muted);margin:0 0 28px}
-.recruit-role-nav{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:30px}
-.recruit-role-nav>a{min-width:0;position:relative;display:flex;flex-direction:column;gap:9px;padding:25px 44px 25px 25px;background:white;border:1px solid var(--line);border-top:3px solid var(--recruit-rose)}
-.recruit-role-nav>a:hover{border-color:var(--recruit-rose);background:#fff9fa;color:var(--ink)}
-.recruit-role-nav .eyebrow,.recruit-role-head .eyebrow{color:var(--recruit-rose)}
-.recruit-role-nav strong{font-size:clamp(1.125rem,2.15vw,1.65rem);line-height:1.4;letter-spacing:-.035em}
+.recruit-role-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:30px}
+.recruit-role-nav>a{min-width:0;position:relative;display:flex;flex-direction:column;gap:9px;padding:25px 44px 25px 25px;background:white;border:1px solid var(--line);border-top:3px solid var(--recruit-accent)}
+.recruit-role-nav>a:hover{border-color:var(--recruit-accent);background:var(--recruit-hover-surface);color:var(--ink)}
+.recruit-role-nav .eyebrow,.recruit-role-head .eyebrow{color:var(--recruit-accent)}
+.recruit-role-nav strong{font-size:clamp(1.1rem,1.7vw,1.45rem);line-height:1.4;letter-spacing:-.035em}
 .recruit-role-nav>a>span:nth-of-type(2){font-size:.9rem;color:var(--muted)}
-.recruit-role-nav b{position:absolute;right:18px;top:24px;color:var(--recruit-rose)}
-.recruit-role{background:white;border:1px solid var(--line);border-top:3px solid var(--recruit-rose);margin-top:32px;scroll-margin-top:20px}
+.recruit-role-nav b{position:absolute;right:18px;top:24px;color:var(--recruit-accent)}
+.recruit-role{background:white;border:1px solid var(--line);border-top:3px solid var(--recruit-accent);margin-top:32px;scroll-margin-top:20px}
 .recruit-role-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:5%;padding:32px;align-items:center}
 .recruit-role-head img{width:100%;aspect-ratio:16/10;object-fit:cover}
-.recruit-contract{display:inline-block;font-size:.75rem;font-weight:700;color:var(--recruit-rose);background:#fceaf0;padding:4px 10px;margin-bottom:10px}
+.recruit-contract{display:inline-block;font-size:.75rem;font-weight:700;color:var(--recruit-accent);background:var(--recruit-tint);padding:4px 10px;margin-bottom:10px}
 .recruit-role-head h3{font-size:clamp(1.25rem,2.4vw,1.95rem);line-height:1.55;margin:10px 0 15px}
 .recruit-role-head p:not(.eyebrow){font-size:.95rem;line-height:1.85}
+.recruit-role-head h3{overflow-wrap:anywhere}
 .recruit-role-details{display:grid;grid-template-columns:1fr 1fr;gap:35px;padding:0 32px 29px}
 .recruit-role-details section{min-width:0;border-top:1px solid var(--line);padding-top:18px}
 .recruit-role-details h4{font-size:1.05rem;line-height:1.5;margin:0 0 13px}
@@ -44,17 +48,19 @@
 .recruit-role-details li+li{margin-top:7px}
 .recruit-example{background:#f8f8f9;padding:14px 16px;margin-top:18px;font-size:.83rem;line-height:1.8;color:#43474f}
 .recruit-example strong{display:block;margin-bottom:4px;color:var(--ink)}
+.recruit-example a{color:var(--recruit-accent);text-decoration:underline;text-underline-offset:3px}
+.recruit-travel{font-size:.92rem;line-height:1.8;padding:14px 16px;background:var(--recruit-tint);border-left:3px solid var(--recruit-accent)}
 .recruit-role-action{display:flex;align-items:center;justify-content:space-between;gap:20px;border-top:1px solid var(--line);padding:20px 32px;background:#f9f9fa}
-.recruit-role-action>span{font-size:.84rem;color:var(--muted)}
-.recruit-page .recruit-role-action .button,.recruit-page .recruit-entry .button{background:var(--recruit-rose);border-color:var(--recruit-rose);color:white;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:18px}
-.recruit-page .recruit-role-action .button:hover,.recruit-page .recruit-entry .button:hover{background:#971136;border-color:#971136}
+.recruit-role-action>span{min-width:0;font-size:.84rem;color:var(--muted)}
+.recruit-page .recruit-role-action .button,.recruit-page .recruit-entry .button{max-width:100%;text-align:center;white-space:normal;background:var(--recruit-accent);border-color:var(--recruit-accent);color:white;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:18px}
+.recruit-page .recruit-role-action .button:hover,.recruit-page .recruit-entry .button:hover{background:var(--recruit-accent-hover);border-color:var(--recruit-accent-hover)}
 .recruit-conditions-grid>div>p:not(.eyebrow){margin-top:18px;color:var(--muted)}
 .recruit-terms{border-top:2px solid var(--ink)}
 .recruit-terms div{display:grid;grid-template-columns:120px 1fr;gap:16px;border-bottom:1px solid var(--line);padding:14px 0;font-size:.92rem;line-height:1.7}
 .recruit-terms dt{font-weight:700;color:var(--ink)}
 .recruit-terms dd{overflow-wrap:anywhere;color:#454951}
-.recruit-terms a{color:var(--recruit-rose);text-decoration:underline;text-underline-offset:3px}
-.recruit-entry{padding:60px 0;background:#1c1e22;color:#fff}
+.recruit-terms a{color:var(--recruit-accent);text-decoration:underline;text-underline-offset:3px}
+.recruit-entry{padding:60px 0;background:var(--recruit-dark);color:#fff}
 .recruit-entry-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8%;align-items:center}
 .recruit-entry-inner h2{margin:12px 0 18px}
 @media(max-width:820px){
@@ -62,6 +68,7 @@
   .recruit-hero-grid{padding-top:24px}
   .recruit-hero-visual img{aspect-ratio:16/9}
   .recruit-entry-inner .button{justify-self:start}
+  .recruit-role-nav{grid-template-columns:1fr}
   .recruit-role-head{grid-template-columns:1fr;gap:20px;padding:24px}
   .recruit-role-head img{max-height:240px;object-position:center}
   .recruit-role-details{padding:0 24px 24px;gap:24px}
@@ -82,11 +89,11 @@
   .recruit-entry{padding:44px 0}
 }
 
-/* The recruiting roles are remote PMO and product coordination, not routine visits to dealerships. */
+/* Role-specific scope cards. Accent colors inherit from each role. */
 .recruit-role-nav strong{overflow-wrap:anywhere}
-.recruit-scope{padding:21px 24px 22px;background:#f4f4f5;border:1px solid var(--line);border-left:3px solid var(--recruit-rose);min-width:0}
-.recruit-scope .eyebrow{color:var(--recruit-rose);margin-bottom:11px}
+.recruit-scope{padding:21px 24px 22px;background:var(--recruit-hover-surface);border:1px solid var(--line);border-left:3px solid var(--recruit-accent);min-width:0}
+.recruit-scope .eyebrow{color:var(--recruit-accent);margin-bottom:11px}
 .recruit-scope>div{display:flex;gap:12px;align-items:center;border-top:1px solid var(--line);padding:13px 0;font-weight:600;font-size:.92rem;line-height:1.5}
 .recruit-scope>div:last-child{padding-bottom:0}
-.recruit-scope>div>span{color:var(--recruit-rose);font:500 .75rem/1.5 Consolas,monospace}
+.recruit-scope>div>span{color:var(--recruit-accent);font:500 .75rem/1.5 Consolas,monospace}
 @media(max-width:600px){.recruit-scope{padding:17px}.recruit-role-action .button{font-size:.8rem}}
