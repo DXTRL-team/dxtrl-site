@@ -106,6 +106,7 @@ body{line-height:1.9}h2{font-size:clamp(1.875rem,3.15vw,2.75rem);line-height:1.5
 .ecosystem-heading{display:grid;grid-template-columns:1.15fr 1fr;gap:7%;align-items:start;margin-bottom:32px}
 .ecosystem-name{font-size:.875rem;line-height:1.8;color:var(--green);font-weight:600;margin:12px 0 20px}
 .ecosystem-heading h3{font-size:clamp(1.625rem,2.7vw,2.25rem);line-height:1.65;letter-spacing:-.04em;margin:0}
+#ecosystem-title em{background:linear-gradient(transparent 83%,var(--accent) 83%,var(--accent) 94%,transparent 94%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .ecosystem-intro p{font-size:1rem;line-height:1.95;margin:0 0 16px}
 .ecosystem-map{margin:0;background:#f5f6f7;border:1px solid var(--line);border-radius:2px;overflow:hidden}
 .ecosystem-map-heading{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding:20px 26px;border-bottom:1px solid var(--line)}
