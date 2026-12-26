@@ -362,7 +362,7 @@ if __name__ == '__main__':
              active='/news/', extra_head=json_ld(schema))
 
     corporate_cards = '''
-<article class="service-card"><p class="eyebrow">01 / FIELD INTELLIGENCE</p><figure class="service-card-media"><img src="/assets/illustrations/dealer-ax.webp" width="1672" height="941" alt="ディーラーの担当者と実装パートナーが、タブレットを囲んで現場の業務改善に取り組むイラスト" loading="lazy"></figure><h2>Dealer AX</h2><p class="service-summary">自動車ディーラー向けAI現場実装支援サービス</p><p>業務設計、AI活用、実装・運用を一体で支援。現場の変革を、お客様と向き合う時間へつなげます。</p><a class="text-link" href="/dealer-ax/">詳しく見る <span aria-hidden="true">↗</span></a></article>
+<article class="service-card"><p class="eyebrow">01 / FIELD INTELLIGENCE</p><figure class="service-card-media"><img src="/assets/illustrations/dealer-ax.webp" width="1672" height="941" alt="ディーラーの担当者と実装パートナーが、タブレットを囲んで現場の業務改善に取り組むイラスト" loading="lazy"></figure><h2>Dealer AX</h2><p class="service-summary">自動車ディーラー向けAI現場実装支援サービス</p><p>業務設計、AI活用、実装・運用を一体で支援。現場の変革を、お客様と向き合う時間へつなげます。</p><a class="text-link" href="/dealer-ax/">詳しく見る <span aria-hidden="true">↗</span></a><a class="text-link" href="/genba-ax/">製造・物流・サービス企業向け 現場AX <span aria-hidden="true">↗</span></a></article>
 <article class="service-card"><p class="eyebrow">02 / OPERATING SYSTEM</p><figure class="service-card-media"><img src="/assets/illustrations/dealer-os.webp" width="1672" height="941" alt="顧客対応・車両・整備・事務の現場を、共通の基盤でつなぐDealer OSのイラスト" loading="lazy"></figure><h2>Dealer OS</h2><p class="service-summary">L4 POVの運用を支える、将来のFMSへ</p><p>人が運転する車の共同使用・管理を出発点に、L4 POV（自家用車を対象とするレベル4自動運転）のフリートマネジメントシステム（FMS）を目指します。地域の運行を支える、ディーラーの将来の基幹システム構想です。</p><div class="link-actions"><a class="text-link" href="/service/dealer-intelligence/#dealer-os">車両・運行管理の構想を見る <span aria-hidden="true">↗</span></a></div></article>'''
     services_by_path = {s['path']: s for s in services}
     lymo_groups = lymo_catalog_card(services_by_path['/service/Lymo'], 'customer') + lymo_catalog_card(services_by_path['/service/lymo-series'], 'dealer')
@@ -411,6 +411,20 @@ if __name__ == '__main__':
     )
     marketing_html = (SRC / 'pages/dealer-marketing.html').read_text(encoding='utf-8')
     marketing_target.write_text(marketing_html.replace('<!-- DEALER_MARKETING_ANALYTICS -->', marketing_analytics), encoding='utf-8')
+
+    # Genba AX: standalone deployment imported from the published source LP.
+    genba_target = OUT / 'genba-ax' / 'index.html'
+    genba_target.parent.mkdir(parents=True, exist_ok=True)
+    genba_analytics = (
+        f'<script src="/analytics.js?v=20260913" data-measurement-id="{E(ANALYTICS_ID, quote=True)}" '
+        'data-page-location="https://dxtrl.com/genba-ax/" defer></script>'
+        if ANALYTICS_ID else ''
+    )
+    genba_html = (SRC / 'pages/genba-ax.html').read_text(encoding='utf-8')
+    if RECAPTCHA_ENABLED:
+        genba_html = genba_html.replace('<div id="genba-root">', f'<div id="genba-root" data-recaptcha-site-key="{E(RECAPTCHA_SITE_KEY, quote=True)}">', 1)
+    genba_target.write_text(genba_html.replace('<!-- GENBA_AX_ANALYTICS -->', genba_analytics), encoding='utf-8')
+    shutil.copy2(SRC / 'genba-ax-source/dxtrl-chatgpt-guide.pdf', genba_target.parent / 'dxtrl-chatgpt-guide.pdf')
 
     public_pages = sorted(p for p in OUT.rglob('index.html'))
     sitemap_urls = ''.join('<url><loc>https://dxtrl.com/' + E(p.parent.relative_to(OUT).as_posix().strip('.') + '/', quote=True).lstrip('/') + '</loc></url>' for p in public_pages)

@@ -1,0 +1,20 @@
+{
+  "name": "genba-bundle",
+  "version": "1.0.0",
+  "description": "Standalone Genba AX page sources, imported from deployed Site v11",
+  "main": "index.js",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "esbuild": "0.28.0",
+    "lucide-react": "1.31.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "private": true
+}
