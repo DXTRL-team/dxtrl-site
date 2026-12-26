@@ -732,3 +732,7 @@ img[src*="/photos/lymo-agent.webp"] {filter:url("#tone-neutral-charcoal") satura
 #future-title{font-size:clamp(1.5rem,2.85vw,2.75rem);line-height:1.55}
 #future-title>span{white-space:nowrap}
 @media(max-width:820px){#future-title{font-size:clamp(1.3rem,5.5vw,2.5rem)}}
+
+/* Keep the additional recruiting navigation item within the desktop header. */
+@media(min-width:821px) and (max-width:1000px){.site-header{gap:14px}.desktop-nav{gap:10px}.desktop-nav a{font-size:.75rem}}
+.footer-links{flex-wrap:wrap}
