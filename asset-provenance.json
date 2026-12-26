@@ -633,5 +633,57 @@
       "asset": "src/assets/documents/lymo-closed-product-guide.pdf",
       "sameAs": "src/assets/documents/lymo-ex-product-guide.pdf"
     }
+  },
+  "mobilityProjects20261226": {
+    "generatedDate": "2026-12-26",
+    "description": "Four AI-generated regional mobility concept photographs, cropped from an original 2×2 contact sheet; illustrative only, not actual facilities, vehicles or partners.",
+    "assets": [
+      {
+        "asset": "src/assets/projects/akita-campus-cycle.webp",
+        "sha256": "0e8475cd1e5c8554773433b2bdbe5e8c8066df62caa8eb9090d283389f4d4e08",
+        "dimensions": [
+          768,
+          432
+        ]
+      },
+      {
+        "asset": "src/assets/projects/kyoto-rental-cycle.webp",
+        "sha256": "88dc8210e3ef96a62b080fc78847f4630c57b8f2eed0d3e09823a2972177826c",
+        "dimensions": [
+          768,
+          432
+        ]
+      },
+      {
+        "asset": "src/assets/projects/shizuoka-tourism.webp",
+        "sha256": "29bf734ac4cf874b56cdfa894a196978b942b2523185aa76b63e40d49eb847e6",
+        "dimensions": [
+          768,
+          432
+        ]
+      },
+      {
+        "asset": "src/assets/projects/yaizu-yaimo.webp",
+        "sha256": "4495b3ee50fb2a4e9ef37b38500afe88d05be740a2614f0ad3de3b19abb3221e",
+        "dimensions": [
+          768,
+          432
+        ]
+      }
+    ],
+    "existingAssets": [
+      {
+        "asset": "src/assets/photos/local-partner.webp",
+        "use": "Existing local-partner photograph presented as a generic mobility usage image, not documentary evidence of the Akimo project."
+      },
+      {
+        "asset": "src/assets/video/hero-shikoku-mobility-20261207-v9.mp4",
+        "use": "Existing Shikoku-inspired concept film, not a depiction of operational public rideshare."
+      },
+      {
+        "asset": "src/assets/video/future-concept-20261001.mp4",
+        "use": "Moved existing website regional mobility concept film to Local Partner detail page."
+      }
+    ]
   }
 }

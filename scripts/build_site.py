@@ -90,7 +90,7 @@ def article_html(value):
     return re.sub(r'<p>\s*</p>', '', ''.join(parser.output))
 
 def nav(active, mobile=False, landing=False):
-    items = [('/#vision', '私たちのビジョン'), ('/service/', '事業紹介'), ('/news/', 'ニュース'), ('/about/', '私たちについて')]
+    items = [('/#vision', '私たちのビジョン'), ('/service/', '事業紹介'), ('/#mobility-projects', '地域プロジェクト'), ('/news/', 'ニュース'), ('/about/', '私たちについて')]
     if landing:
         items = [('#ax-case', '支援事例'), ('#ax-approach', 'AI活用'), ('#ax-services', '部門別活用'), ('#ax-process', '支援内容'), ('#ax-team', 'チーム')]
     if mobile:
@@ -142,7 +142,7 @@ def page(path, title, description, content, active='', cta=True, body_class='', 
     contact_href = '#ax-contact' if landing else '/contact/'
     contact_label = 'AI活用を相談する' if landing else 'お問い合わせ'
     head = f'''<!doctype html>
-<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="{E(description, quote=True)}"><title>{E(title)}</title><meta property="og:title" content="{E(title, quote=True)}"><meta property="og:description" content="{E(description, quote=True)}"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><link rel="icon" href="/assets/dxtrl-official.png" type="image/png"><link rel="stylesheet" href="/styles.css?v=20261226-vision"><link rel="stylesheet" href="/tech.css?v=20261226-vision"><script src="/app.js?v=20261211-contact" defer></script>{analytics_tag}{extra_head}</head>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ffffff"><meta name="description" content="{E(description, quote=True)}"><title>{E(title)}</title><meta property="og:title" content="{E(title, quote=True)}"><meta property="og:description" content="{E(description, quote=True)}"><meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><link rel="icon" href="/assets/dxtrl-official.png" type="image/png"><link rel="stylesheet" href="/styles.css?v=20261226-mobility-projects"><link rel="stylesheet" href="/tech.css?v=20261226-mobility-projects"><script src="/app.js?v=20261211-contact" defer></script>{analytics_tag}{extra_head}</head>
 <body class="{body_class}">{illustration_filters()}<a class="skip-link" href="#main">本文へ移動</a><header class="site-header"><a class="wordmark" href="/" aria-label="DXTRL ホーム">{LOGO}</a><nav class="desktop-nav" aria-label="メインナビゲーション">{nav(active, landing=landing)}</nav><a class="header-contact" href="{contact_href}">{contact_label} <span aria-hidden="true">↗</span></a><button class="menu-toggle" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button></header><nav class="mobile-menu" id="mobile-menu" aria-label="モバイルナビゲーション" inert>{nav(active, True, landing=landing)}<p>DRIVING THE NEXT MOBILITY.</p></nav><main id="main">'''
     footer = f'''</main><footer class="site-footer"><div class="wrap"><div class="footer-top"><a class="wordmark" href="/" aria-label="DXTRL ホーム">{LOGO}</a><nav class="footer-links" aria-label="フッターナビゲーション">{nav(active)}<a href="/contact/">お問い合わせ</a><a href="/access-analysis/">アクセス解析について</a></nav><a class="back-top" href="#top" aria-label="ページの先頭へ">↑</a></div><nav class="footer-external" aria-label="主な事業・公式メディア"><a href="/dealer-ax/">Dealer AX <span aria-hidden="true">↗</span></a><a href="/service/dealer-intelligence/#dealer-os">Dealer OS <span aria-hidden="true">↗</span></a><a href="/service/Lymo/">Lymo <span aria-hidden="true">↗</span></a><a href="/service/lymo-series/">Lymoシリーズ <span aria-hidden="true">↗</span></a><a href="https://note.com/dxtrl" target="_blank" rel="noopener noreferrer">公式note <span aria-hidden="true">↗</span></a></nav><div class="footer-bottom"><span>DRIVING THE NEXT MOBILITY.</span><span>© 2026 DXTRL Inc.</span></div><p class="footer-ai-note">本サイト内の画像の一部はAIで生成しています</p></div></footer></body></html>'''
     if RECAPTCHA_ENABLED and path in ('/contact/', '/dealer-ax/'):
@@ -315,17 +315,17 @@ if __name__ == '__main__':
         '/service/dealer-intelligence': ('Dealer AX / Dealer OS', 'DEALER INTELLIGENCE', 'いまの現場から、未来の車両・運行管理へ。', 'dealer-neutral.webp'),
         '/service/lymo-series': ('Lymoシリーズ', '04 / DEALER SOLUTIONS', '営業・車両・顧客接点を、店舗の力に。', 'dealer-neutral.webp'),
         '/service/dtf': ('Dealer Transformation Fund', '06 / HANDS-ON / 準備中', 'ディーラーの、その先をともに。', 'dtf-ai-native.webp'),
-        '/service/x-iuiE4-': ('Lymo Local Partner', '07 / LOCAL MOBILITY', '地域に、新しい移動の選択肢を。', 'local-partner.webp'),
-        '/service/lymo-agent': ('Lymoキャリア', '08 / CAREERS', 'あなたらしく働ける<br>ディーラーを見つけよう。', 'lymo-agent.webp')
+        '/service/x-iuiE4-': ('Lymo Local Partner', 'MOBILITY PROJECT', '地域に、新しい移動の選択肢を。', 'local-partner.webp'),
+        '/service/lymo-agent': ('Lymoキャリア', '07 / CAREERS', 'あなたらしく働ける<br>ディーラーを見つけよう。', 'lymo-agent.webp')
     }
     for s in services:
         s['display_name'], s['label'], s['heading'], s['photo'] = names[s['path']]
 
     first = articles[0]
     ticker = f'<a class="news-ticker wrap" href="{first["path"]}/"><span class="eyebrow">LATEST NEWS</span><time datetime="{first["date"].replace(".", "-")}">{first["date"]}</time><strong>{E(first["title"])}</strong><span class="ticker-arrow" aria-hidden="true">↗</span></a>'
-    home = (SRC / 'pages/home.html').read_text().replace('{{LATEST_NEWS}}', ticker).replace('{{NEWS_ROWS}}', news_rows(articles[:3])).replace('{{FUTURE_FILMS}}', future_films()).replace('{{LYMO_CUSTOMER_CARDS}}', lymo_product_cards('customer', heading=5)).replace('{{LYMO_DEALER_CARDS}}', lymo_product_cards('dealer', heading=5)).replace('{{LYMO_SERIES_DIAGRAM}}', lymo_series_diagram()).replace('{{DEALER_OS_DIAGRAM}}', dealer_os_diagram()).replace('{{LYMO_MANAGEMENT_SECTION}}', lymo_management_section())
+    home = (SRC / 'pages/home.html').read_text().replace('{{LATEST_NEWS}}', ticker).replace('{{NEWS_ROWS}}', news_rows(articles[:3])).replace('{{FUTURE_FILMS}}', future_films()).replace('{{MOBILITY_PROJECTS}}', (SRC / 'pages/mobility-projects.html').read_text()).replace('{{LYMO_CUSTOMER_CARDS}}', lymo_product_cards('customer', heading=5)).replace('{{LYMO_DEALER_CARDS}}', lymo_product_cards('dealer', heading=5)).replace('{{LYMO_SERIES_DIAGRAM}}', lymo_series_diagram()).replace('{{DEALER_OS_DIAGRAM}}', dealer_os_diagram()).replace('{{LYMO_MANAGEMENT_SECTION}}', lymo_management_section())
     for s in services:
-        if s['path'] in ('/service/dtf', '/service/x-iuiE4-'):
+        if s['path'] == '/service/dtf':
             home = home.replace(f'<p>{E(s["summary"])}</p>', service_summary(s))
     home_schema = json_ld({
         '@context': 'https://schema.org',
@@ -389,9 +389,9 @@ if __name__ == '__main__':
 <article class="service-card dealer-os-overview"><p class="eyebrow">02 / OPERATING SYSTEM</p><figure class="service-card-media"><img src="/assets/illustrations/dealer-os.webp" width="1672" height="941" alt="顧客対応・車両・整備・事務の現場を、共通の基盤でつなぐDealer OSのイラスト" loading="lazy"></figure><h2>Dealer OS</h2><p class="service-summary">L4 POVの運用を支える、将来のFMSへ</p><p>人が運転する車の共同使用・管理を出発点に、L4 POV（自家用車を対象とするレベル4自動運転）のフリートマネジメントシステム（FMS）を目指します。地域の運行を支える、ディーラーの将来の基幹システム構想です。</p><div class="link-actions"><a class="text-link" href="/service/dealer-intelligence/#dealer-os">車両・運行管理の構想を見る <span aria-hidden="true">↗</span></a></div></article>'''
     services_by_path = {s['path']: s for s in services}
     lymo_groups = lymo_catalog_card(services_by_path['/service/Lymo'], 'customer') + lymo_catalog_card(services_by_path['/service/lymo-series'], 'dealer')
-    supporting = [s for s in services if s['path'] in ('/service/dtf', '/service/x-iuiE4-', '/service/lymo-agent')]
+    supporting = [s for s in services if s['path'] in ('/service/dtf', '/service/lymo-agent')]
     marketing_card = '''<article class="service-card"><p class="eyebrow">05 / DIGITAL MARKETING</p><figure class="service-card-media marketing-reels" aria-label="Lymo公式Instagramのリール投稿3本"><a class="marketing-reel" href="https://www.instagram.com/reel/DeYIKyHCKCA/" target="_blank" rel="noopener noreferrer" aria-label="Lymo公式リール：湖畔ドライブ"><img src="/assets/dealer-marketing/social-chill.jpg" width="640" height="1136" alt="Lymo公式リールの湖畔ドライブ" loading="lazy"><span class="marketing-reel-play" aria-hidden="true">▶</span></a><a class="marketing-reel" href="https://www.instagram.com/reel/DerAFUelBo-/" target="_blank" rel="noopener noreferrer" aria-label="Lymo公式リール：Jeepディーラーでの体験"><img src="/assets/dealer-marketing/social-dealer.jpg" width="640" height="1136" alt="Lymo公式リールのJeepディーラーでの体験" loading="lazy"><span class="marketing-reel-play" aria-hidden="true">▶</span></a><a class="marketing-reel" href="https://www.instagram.com/reel/Del5tnTkt8E/" target="_blank" rel="noopener noreferrer" aria-label="Lymo公式リール：LEXUS LC Convertible"><img src="/assets/dealer-marketing/social-third-v2.jpg" width="640" height="1136" alt="Lymo公式リールのLEXUS LC Convertible" loading="lazy"><span class="marketing-reel-play" aria-hidden="true">▶</span></a><figcaption class="marketing-reels-credit">Instagram @lymo_life</figcaption></figure><h2>Dealer Marketing</h2><p class="service-summary">自動車ディーラー向けSNS・デジタルマーケティング支援</p><p>Instagram・TikTokの運用代行から広告・データ分析まで。LymoのSNS運用経験を生かし、認知拡大・来店・試乗・採用を支援します。</p><a class="text-link" href="/dealer-marketing/">詳しく見る <span aria-hidden="true">↗</span></a></article>'''
-    service_content = page_hero('BUSINESS', '事業紹介', '現場のAI活用、マーケティング、既存車両の活用・管理から、自動運転時代の運行を支える基盤へ。8つの事業・サービス群で、自動車ディーラーの現在と未来を支えます。') + '<section class="section-pad"><div class="wrap"><div class="service-grid core-service-grid catalog-service-grid">' + corporate_cards + '</div><div class="service-grid lymo-catalog-groups">' + lymo_groups + '</div><div class="service-grid supporting-services catalog-service-grid">' + marketing_card + ''.join(service_card(s) for s in supporting) + '</div></div></section>'
+    service_content = page_hero('BUSINESS', '事業紹介', '現場のAI活用、マーケティング、既存車両の活用・管理から、自動運転時代の運行を支える基盤へ。7つの事業・サービス群で、自動車ディーラーの現在と未来を支えます。') + '<section class="section-pad"><div class="wrap"><div class="service-grid core-service-grid catalog-service-grid">' + corporate_cards + '</div><div class="service-grid lymo-catalog-groups">' + lymo_groups + '</div><div class="service-grid supporting-services catalog-service-grid">' + marketing_card + ''.join(service_card(s) for s in supporting) + '</div><div class="mobility-project-index-callout"><div class="mobility-project-footer"><div><p class="eyebrow">MOBILITY PROJECT</p><h3>地域モビリティ開発プロジェクト</h3><p>各地域の輸送資源を活用した事業開発の取組み。</p></div><a class="text-link" href="/#mobility-projects">プロジェクトを見る <span aria-hidden="true">↗</span></a></div></div></div></section>'
     page('/service/', '事業紹介｜DXTRL', 'Dealer AX、Dealer Marketing、Lymo、トップセールスマンAI・Lymo Fleet・Lymo CircleのLymoシリーズ、L4 POV向けFMSを目指すDealer OSなど、自動車ディーラーを支える事業をご紹介します。', service_content, active='/service/')
     for s in services:
         subtitle = s.get('hero_subtitle') or s['title'].split('|', 1)[-1].strip()
@@ -405,7 +405,7 @@ if __name__ == '__main__':
         else:
             note = ('本事業は準備中です。提供内容についてはお問い合わせください。' if s['path'].endswith('dtf') else '特定小型原付などのシェアリングを、地域のモビリティ事業者とともに。導入・運用に関するご相談を承ります。')
             photo = f'<aside class="service-info"><p class="eyebrow">{s["label"]}</p><h3>地域のパートナーと、<br>次の一歩へ。</h3><p>{note}</p><a class="text-link" href="/contact/">事業について相談する <span aria-hidden="true">↗</span></a></aside>'
-        related_links = [('/dealer-ax/', 'Dealer AX'), ('/service/dealer-intelligence/#dealer-os', 'Dealer OS')] + [(x['path'] + '/', x['display_name']) for x in services if x['path'] != '/service/dealer-intelligence']
+        related_links = [('/dealer-ax/', 'Dealer AX'), ('/service/dealer-intelligence/#dealer-os', 'Dealer OS')] + [(x['path'] + '/', x['display_name']) for x in services if x['path'] not in ('/service/dealer-intelligence', '/service/x-iuiE4-')]
         related = '<div class="related-services"><h2>ほかの事業を見る</h2><nav aria-label="関連する事業">' + ''.join(f'<a href="{url}">{E(name)} ↗</a>' for url, name in related_links if not url.startswith(s['path'] + '/')) + '</nav></div>'
         platform_details = service_features(s)
         if s['path'] == '/service/dealer-intelligence':
@@ -418,6 +418,9 @@ if __name__ == '__main__':
             platform_details = lymo_family_section('customer')
         elif s['path'] == '/service/lymo-series':
             platform_details = lymo_family_section('dealer')
+        if s['path'] == '/service/x-iuiE4-':
+            film = (SRC / 'pages/local-partner-film.html').read_text()
+            platform_details += '<section class="local-partner-film-section" aria-labelledby="local-partner-film-title"><p class="eyebrow">REGIONAL MOBILITY CONCEPT</p><h2 id="local-partner-film-title">地域に根ざす、多様なモビリティ。</h2>' + film + '</section><a class="text-link" href="/#mobility-projects">地域モビリティ開発プロジェクト一覧 <span aria-hidden="true">↗</span></a>'
         achievements = service_achievements(s) if s['path'] != '/service/dealer-intelligence' else ''
         content = hero + f'<section class="section-pad"><div class="wrap"><div class="service-detail"><div><h2>{s["heading"]}</h2><p>{E(s["description"])}</p>{achievements}{external}</div>{photo}</div>{platform_details}{related}</div></section>'
         page(s['path'] + '/', s['title'] + '｜DXTRL', s['description'], content, active='/service/', body_class='lymo-brand-page' if s['path'] == '/service/Lymo' else 'lymo-series-page' if s['path'] == '/service/lymo-series' else '')
