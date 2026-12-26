@@ -4,7 +4,97 @@
   <nav class="hero-business-links" aria-label="4つの主な事業"><a href="#business" data-open-tab="tab-ax"><span>01 / FIELD INTELLIGENCE</span><strong>Dealer AX</strong><small>現場を変える</small><b aria-hidden="true">↗</b></a><a href="#business" data-open-tab="tab-os"><span>02 / OPERATING SYSTEM</span><strong>Dealer OS</strong><small>未来の運行を支える</small><b aria-hidden="true">↗</b></a><a href="#business" data-open-tab="tab-lymo"><span>03 / MOBILITY PLATFORM</span><strong>Lymo</strong><small>クルマとの体験をひろげる</small><b aria-hidden="true">↗</b></a><a href="#business" data-open-tab="tab-series"><span>04 / DEALER SOLUTIONS</span><strong>Lymoシリーズ</strong><small>営業・車両・顧客接点</small><b aria-hidden="true">↗</b></a></nav>
 </div></section>
 {{LATEST_NEWS}}
-<section class="section-pad vision" id="vision" aria-labelledby="vision-title"><div class="wrap"><div class="section-label"><span>01 / OUR VISION</span><span>私たちが目指す未来</span></div><div class="vision-grid"><div class="vision-message"><h2 id="vision-title">自律分散型モビリティ<br>エコシステムの構築</h2><p class="vision-submessage">日本の「モビリティ運用力」を、<br><span>未来を動かす力に。</span></p></div><div class="prose"><p>免許返納後の通院や、駅から目的地までの移動。暮らしの中の「行きたいのに行けない」から、私たちは考えます。</p><p>地域で信頼される相談先であり、車両・整備・顧客対応の拠点でもあるディーラー。その運用力を、これからの地域の足につなげます。</p><p>いまある車両の活用から始め、人や車が少ない地域でも、専用車を増やす負担を抑えられる仕組みへ。地域の担い手とともに、自動運転の時代にも続く移動の基盤を目指します。</p><a class="text-link" href="/about/">私たちについて <span aria-hidden="true">↗</span></a></div></div><figure class="vision-operations-film"><div class="film-frame"><video id="film-operations" class="concept-video" data-src="/assets/video/operations.mp4?v=20260911-care4" poster="/assets/video/operations-poster.jpg?v=20260911-care4" width="1280" height="720" muted loop playsinline preload="none" aria-label="納車式での花束贈呈、ご自宅での要望ヒアリング、整備点検、カーシェア利用後の清掃をつなぎ、日本の丁寧なモビリティ運用を描く映像" aria-describedby="operations-film-caption"></video><button class="film-control" data-film-toggle="film-operations" aria-controls="film-operations" aria-label="映像を再生" aria-pressed="false"><span data-film-icon aria-hidden="true">▶</span><span data-film-label>再生</span></button><p class="film-error" hidden>映像を読み込めませんでした。<button type="button" data-film-retry="film-operations">再読み込み</button></p></div><figcaption id="operations-film-caption"><strong>出会いから、次の人へ。心配りが、移動の安心をつくる。</strong><span>納車・ヒアリング・整備点検・利用後の清掃を描いたイメージ映像</span></figcaption></figure><section class="ecosystem" id="ecosystem" aria-labelledby="ecosystem-title">
+<section class="section-pad vision" id="vision" aria-labelledby="vision-title"><div class="wrap"><div class="section-label"><span>01 / OUR VISION</span><span>私たちが目指す未来</span></div><div class="vision-grid"><div class="vision-message"><h2 id="vision-title">自律分散型モビリティ<br>エコシステムの構築</h2><p class="vision-submessage"><span>地域の移動は、地域で支える。</span></p></div>
+  <div class="prose">
+    <p>免許を返納したあとも、いつもの病院へ通える。足に障がいがあっても、家族の予定に合わせずに買い物に行ける。そんな日常を、全国どのまちでも支えたいと考えています。</p>
+    <p>私たちが着目したのは、地域の駐車場に並ぶ自家用車です。将来、自動運転に対応した車が、持ち主の使わない時間に、近所の誰かを迎えに行く。DXTRLは、地域の自動車ディーラーとともに、その仕組みをつくります。</p>
+  </div>
+</div>
+<style>
+  .vision-data{display:grid;grid-template-columns:1fr 1fr;background:#f2f6f5;padding:clamp(20px,3vw,48px);gap:clamp(24px,5vw,80px)}
+  .vision-data figure{margin:0;min-width:0}
+  .vision-data h3,.vision-local h3{font-size:clamp(19px,1.7vw,25px);line-height:1.55;letter-spacing:.01em}
+  .vision-data strong{display:block;color:#016f69;font-size:22px;line-height:1.25;margin:10px 0 18px}
+  .vision-data b{font:600 clamp(48px,5vw,70px)/1 Arial,sans-serif;letter-spacing:-.045em;margin:0 .08em}
+  .vision-data svg{width:100%;display:block}
+  .vision-key{display:flex;align-items:center;justify-content:space-between;font-size:clamp(13px,1.15vw,16px);font-weight:600;line-height:1.6}
+  .vision-key i,.vision-time i{display:inline-block;width:9px;height:9px;border-radius:50%;background:#016f69;margin-right:7px}
+  .vision-time{display:flex;align-items:center;gap:8%;margin:18px 0;font-size:clamp(13px,1.15vw,16px);font-weight:600;line-height:2}
+  .vision-time svg{width:39%;max-width:172px}
+  .vision-time i.rest{background:#b7ceca}
+  .vision-notes{font-size:12px;line-height:1.85;color:var(--muted);margin-top:14px}
+  .vision-notes a{text-decoration:underline;text-underline-offset:3px}
+  .vision-local{margin:clamp(38px,5vw,72px) 0 0;display:grid;grid-template-columns:2fr 3fr;gap:6%;align-items:start}
+  .vision-local h3{margin-bottom:14px}
+  .vision-local table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.8}
+  .vision-local th,.vision-local td{padding:16px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  .vision-local thead{background:#f2f6f5;color:#016f69}
+  .vision-local tbody th{white-space:nowrap}
+  @media(max-width:850px){.vision-data,.vision-local{grid-template-columns:1fr;gap:24px}.vision-data figure+figure{border-top:1px solid #cbdbd8;padding-top:24px}.vision-local table{font-size:14px}.vision-local th,.vision-local td{padding:13px 6px}.vision-local tbody th{white-space:normal;width:4em}}
+</style>
+<div class="vision-data">
+  <figure>
+    <h3>自家用車はタクシーの</h3>
+    <strong>約<b>300</b>倍</strong>
+    <div class="vision-key"><span><i style="background:#303b40"></i>タクシー</span><span>約20万台</span></div>
+    <div class="vision-key" style="margin:12px 0 6px"><span>自家用乗用車</span><span>約6,000万台</span></div>
+    <svg viewBox="0 0 300 100" aria-hidden="true"><defs><pattern id="vision-fleet" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.4" fill="#016f69"/></pattern></defs><rect width="300" height="100" fill="url(#vision-fleet)"/></svg>
+    <figcaption class="vision-notes">点1つが約20万台。仮に自家用車の1％が自動運転でのシェアに参加すると、約60万台。国内のタクシーの約3倍の台数です。</figcaption>
+  </figure>
+  <figure>
+    <h3>乗用車が走っている時間は、1日の</h3>
+    <strong>約<b>4</b>%</strong>
+    <div class="vision-time">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <path d="M60 3V20" transform="rotate(0 60 60)" stroke="#016f69" stroke-width="9"/>
+        <path d="M60 3V20" transform="rotate(15 60 60)" stroke="#b7ceca" stroke-width="9"/>
+        <path d="M60 3V20" transform="rotate(30 60 60)" stroke="#b7ceca" stroke-width="9"/>
+        <path d="M60 3V20" transform="rotate(45 60 60)" stroke="#b7ceca" stroke-width="9"/>
+        <path d="M60 3V20" transform="rotate(60 60 60)" stroke="#b7ceca" stroke-width="9"/>
+        <path d="M60 3V20" transform="rotate(75 60 60)" stroke="#b7ceca" stroke-width="9"/>
+        <path d="M60 3V20" transform="rotate(90 60 60)" stroke="#b7ceca" stroke-width="9"/>
+        <path d="M60 3V20" transform="rotate(105 60 60)" stroke="#b7ceca" stroke-width="9"/>
+        <path d="M60 3V20" transform="rotate(120 60 60)" stroke="#b7ceca" stroke-width="9"/>
+        <path d="M60 3V20" transform="rotate(135 60 60)" stroke="#b7ceca" stroke-width="9"/>
+        <path d="M60 3V20" transform="rotate(150 60 60)" stroke="#b7ceca" stroke-width="9"/>
+        <path d="M60 3V20" transform="rotate(165 60 60)" stroke="#b7ceca" stroke-width="9"/>
+        <path d="M60 3V20" transform="rotate(180 60 60)" stroke="#b7ceca" stroke-width="9"/>
+        <path d="M60 3V20" transform="rotate(195 60 60)" stroke="#b7ceca" stroke-width="9"/>
+        <path d="M60 3V20" transform="rotate(210 60 60)" stroke="#b7ceca" stroke-width="9"/>
+        <path d="M60 3V20" transform="rotate(225 60 60)" stroke="#b7ceca" stroke-width="9"/>
+        <path d="M60 3V20" transform="rotate(240 60 60)" stroke="#b7ceca" stroke-width="9"/>
+        <path d="M60 3V20" transform="rotate(255 60 60)" stroke="#b7ceca" stroke-width="9"/>
+        <path d="M60 3V20" transform="rotate(270 60 60)" stroke="#b7ceca" stroke-width="9"/>
+        <path d="M60 3V20" transform="rotate(285 60 60)" stroke="#b7ceca" stroke-width="9"/>
+        <path d="M60 3V20" transform="rotate(300 60 60)" stroke="#b7ceca" stroke-width="9"/>
+        <path d="M60 3V20" transform="rotate(315 60 60)" stroke="#b7ceca" stroke-width="9"/>
+        <path d="M60 3V20" transform="rotate(330 60 60)" stroke="#b7ceca" stroke-width="9"/>
+        <path d="M60 3V20" transform="rotate(345 60 60)" stroke="#b7ceca" stroke-width="9"/>
+        <text x="60" y="66" fill="#243937" text-anchor="middle" font-size="16" font-weight="700">24時間</text>
+      </svg>
+      <div><i></i>走行 約1時間<br><i class="rest"></i>駐車 約23時間</div>
+    </div>
+    <figcaption class="vision-notes">2015年度の調査に基づく平均の目安。駐車時間のうち、持ち主が提供できる時間を活用します。</figcaption>
+  </figure>
+</div>
+<p class="vision-notes">出典　<a href="https://www.mlit.go.jp/sogoseisaku/transport/content/001844201.pdf#page=3">タクシー業界について（国土交通省掲載資料）</a> ／ <a href="https://airia.or.jp/news/v19mrm0000002szg.html">自家用乗用車の保有台数（自動車検査登録情報協会、2025年3月末）</a> ／ <a href="https://www.estfukyu.jp/pdf/2023hokkaido/02_ooi.pdf#page=11">乗用車の稼働率（国土交通省「平成27年度自動車起終点調査」に基づく資料）</a></p>
+<div class="vision-local">
+  <div class="prose">
+    <h3>地方で、自動運転を続けるには</h3>
+    <p>自動運転タクシーを走らせるには、専用車をそろえる資金と、日々の整備やトラブルに対応する人が必要です。利用者が少なく、行き先も点在する地域では、その費用を運賃だけでまかなうのは困難です。</p>
+    <p>一方、自家用車は全国のまちにあり、販売後も点検や車検を通じて持ち主を支えるディーラーがいます。私たちは、ここに自動運転が地域の移動を大きく変える可能性を見ています。</p>
+    <a class="text-link" href="/about/">私たちについて <span aria-hidden="true">↗</span></a>
+  </div>
+  <table aria-label="自家用車の遊休時間と自動運転を組み合わせる構想">
+    <thead><tr><th scope="col">課題</th><th scope="col">地域にある車と拠点を生かす仕組み</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">導入費用</th><td>持ち主の同意を得て、自動運転に対応した自家用車を、持ち主が使わない時間帯にシェアします。新たに購入する専用車の台数を抑えます。</td></tr>
+      <tr><th scope="row">運用体制</th><td>地域のディーラーが車両の点検・整備や充電を担い、運行事業者と連携して故障時にも現地で対応します。</td></tr>
+      <tr><th scope="row">移動手段</th><td>DXTRLが車の空き時間と送迎の予約を結びます。将来は、持ち主が運転できない時間にも、車が自動運転で自宅と病院や駅を往復します。</td></tr>
+    </tbody>
+  </table>
+</div>
+<section class="ecosystem" id="ecosystem" aria-labelledby="ecosystem-title">
   <div class="ecosystem-heading">
     <div><p class="eyebrow">OUR DESTINATION</p><h3 id="ecosystem-title">ディーラーから、<br><em>自動運転モビリティハブへ。</em></h3></div>
     <div class="ecosystem-intro"><p>整備し、清潔に保ち、お客様に向き合う。<br>地域のディーラーが培ってきた力は、自動運転の時代にも欠かせません。</p><p>将来は、地域の運行主体と連携し、車両の整備・充電・引き渡しや異常時の現場対応を支える「自動運転モビリティハブ」へ。Dealer OSを、車両の状態と運行計画をつなぐ基盤として育てていく構想です。</p></div>
