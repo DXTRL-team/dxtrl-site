@@ -1,30 +1,30 @@
 [
   {
-    "id": "humanoid-maintenance",
-    "tab": "ヒューマノイド整備",
-    "label": "01 / PHYSICAL AI — MAINTENANCE",
-    "title": "人に近い器用さで、整備を支える。",
-    "copy": "ヒューマノイドが工具を扱い、人が行ってきた細かな整備作業を支援する構想。Dealer OSと連携し、車両状態や整備計画を現場の作業につなげていきます。"
-  },
-  {
-    "id": "humanoid-cleaning",
-    "tab": "ヒューマノイド清掃",
-    "label": "02 / PHYSICAL AI — VEHICLE CARE",
-    "title": "一台一台に、きめ細やかなケアを。",
-    "copy": "ヒューマノイドが柔軟な手指を使い、車内清掃などの作業を支援する構想。人が培った丁寧な車両ケアを、日々の運用に組み込むことを目指します。"
-  },
-  {
     "id": "future",
     "tab": "運用拠点",
-    "label": "03 / LOCAL MOBILITY HUB",
+    "label": "01 / LOCAL MOBILITY HUB",
     "title": "ディーラーを、地域のインフラへ。",
     "copy": "整備、充電、車両管理、利用者への対応。Dealer OSを軸に人とフィジカルAIが協働する次世代のモビリティ拠点を目指します。"
   },
   {
     "id": "mall",
     "tab": "自動運転",
-    "label": "04 / AUTONOMOUS MOBILITY",
+    "label": "02 / AUTONOMOUS MOBILITY",
     "title": "暮らしの行き先を、もっと自由に。",
     "copy": "買い物の帰りも、地域の移動も。ディーラーの運用力を基盤に、自動運転が日常の選択肢として使われる未来を描いています。"
+  },
+  {
+    "id": "humanoid-maintenance",
+    "tab": "ヒューマノイド整備",
+    "label": "03 / PHYSICAL AI — MAINTENANCE",
+    "title": "人に近い器用さで、整備を支える。",
+    "copy": "ヒューマノイドが工具を扱い、人が行ってきた細かな整備作業を支援する構想。Dealer OSと連携し、車両状態や整備計画を現場の作業につなげていきます。"
+  },
+  {
+    "id": "humanoid-cleaning",
+    "tab": "ヒューマノイド清掃",
+    "label": "04 / PHYSICAL AI — VEHICLE CARE",
+    "title": "一台一台に、きめ細やかなケアを。",
+    "copy": "ヒューマノイドが柔軟な手指を使い、車内清掃などの作業を支援する構想。人が培った丁寧な車両ケアを、日々の運用に組み込むことを目指します。"
   }
 ]
