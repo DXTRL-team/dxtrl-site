@@ -953,3 +953,13 @@
  .dax-guide-cover{display:none}
 }
 @media(prefers-reduced-motion:reduce){.dax-button:hover{transform:none}}
+
+/* Keep the shortest screens from splitting the headline or hiding the menu. */
+@media(max-width:359px){
+ .dealer-ax-page .dax-hero h1{font-size:1.65rem;letter-spacing:-.04em}
+ .dealer-ax-page .dax-hero-grid{padding-block:19px 23px}
+ .dealer-ax-page .site-header{padding-inline:14px;gap:10px}
+ .dealer-ax-page .site-header .wordmark{width:82px;min-width:82px;flex:0 0 82px}
+ .dealer-ax-page .header-contact{white-space:nowrap;padding:10px 9px;font-size:.66rem;gap:5px;margin-left:auto}
+ .dealer-ax-page .menu-toggle{flex:0 0 26px;width:26px;margin:0}
+}
