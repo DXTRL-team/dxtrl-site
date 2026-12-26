@@ -639,12 +639,13 @@
     "description": "Four AI-generated regional mobility concept photographs, cropped from an original 2×2 contact sheet; illustrative only, not actual facilities, vehicles or partners.",
     "assets": [
       {
-        "asset": "src/assets/projects/akita-campus-cycle.webp",
-        "sha256": "0e8475cd1e5c8554773433b2bdbe5e8c8066df62caa8eb9090d283389f4d4e08",
+        "asset": "src/assets/projects/campus-bike-sharing-concept.webp",
+        "sha256": "4d17a05b89f8378dbf770a48bd727e7cd5d1d468c6db1c926c3c392a3da779ef",
         "dimensions": [
-          768,
-          432
-        ]
+          1400,
+          788
+        ],
+        "description": "New AI-generated fictional university campus bicycle-sharing scene. No identifiable institution, signage, architecture or real student is depicted."
       },
       {
         "asset": "src/assets/projects/kyoto-rental-cycle.webp",
