@@ -738,3 +738,19 @@ img[src*="/photos/lymo-agent.webp"] {filter:url("#tone-neutral-charcoal") satura
 /* Keep the additional recruiting navigation item within the desktop header. */
 @media(min-width:821px) and (max-width:1000px){.site-header{gap:14px}.desktop-nav{gap:10px}.desktop-nav a{font-size:.75rem}}
 .footer-links{flex-wrap:wrap}
+
+/* Regional network map: use the same green as Lymo and blue as Dealer OS. */
+.regional-mobility-map{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,4vw,52px);align-items:center;margin:0 0 40px;padding:clamp(18px,3vw,34px);border:1px solid var(--line);background:#fff}
+.regional-mobility-map-visual{min-width:0;background:#f5f7f9;border-radius:3px;overflow:hidden}
+.regional-mobility-map-visual img{display:block;width:100%;height:auto}
+.regional-mobility-map-copy{display:flex;flex-direction:column;gap:16px;min-width:0;padding-right:10px}
+.regional-mobility-map-copy h3{font-size:clamp(1.3rem,2.25vw,1.9rem);line-height:1.55;letter-spacing:-.035em;color:var(--ink);margin-bottom:6px}
+.regional-map-legend{display:flex;align-items:flex-start;gap:12px;border-top:1px solid var(--line);padding-top:15px;color:var(--ink)}
+.regional-map-legend strong{font-size:1rem;font-weight:700;color:var(--map-color)}
+.regional-map-legend p{font-size:.875rem;color:var(--muted);line-height:1.65;margin:3px 0 0}
+.regional-map-lymo{--map-color:#016f69}.regional-map-rmp{--map-color:#245b9c}.regional-map-both{--map-color:#263340}
+.regional-map-dot{box-sizing:border-box;display:block;flex:0 0 18px;height:18px;border-radius:50%;margin-top:5px;background:var(--map-color);border:2px solid #fff;outline:1px solid var(--line)}
+.regional-map-both .regional-map-dot{background:linear-gradient(90deg,#016f69 0 47%,#fff 47% 53%,#245b9c 53% 100%)}
+.regional-map-caption{color:var(--muted);font-size:.75rem;line-height:1.75;margin-top:5px}.regional-map-caption a{text-decoration:underline;text-underline-offset:2px}
+@media(max-width:900px){.regional-mobility-map{grid-template-columns:minmax(0,1fr);gap:22px}.regional-mobility-map-visual{max-width:680px;margin:auto;width:100%}.regional-mobility-map-copy{padding:0}.regional-mobility-map-copy h3 br{display:none}}
+@media(max-width:600px){.regional-mobility-map{padding:10px 10px 17px;margin-bottom:28px;gap:16px}.regional-mobility-map-copy{padding:0 8px;gap:12px}.regional-map-legend{padding-top:10px}.regional-mobility-map-copy h3{margin:0}}
