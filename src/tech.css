@@ -754,3 +754,9 @@ img[src*="/photos/lymo-agent.webp"] {filter:url("#tone-neutral-charcoal") satura
 .regional-map-caption{color:var(--muted);font-size:.75rem;line-height:1.75;margin-top:5px}.regional-map-caption a{text-decoration:underline;text-underline-offset:2px}
 @media(max-width:900px){.regional-mobility-map{grid-template-columns:minmax(0,1fr);gap:22px}.regional-mobility-map-visual{max-width:680px;margin:auto;width:100%}.regional-mobility-map-copy{padding:0}.regional-mobility-map-copy h3 br{display:none}}
 @media(max-width:600px){.regional-mobility-map{padding:10px 10px 17px;margin-bottom:28px;gap:16px}.regional-mobility-map-copy{padding:0 8px;gap:12px}.regional-map-legend{padding-top:10px}.regional-mobility-map-copy h3{margin:0}}
+
+/* Keep the exact Japanese title and English expansion on two lines at every screen width. */
+.mobility-projects-heading>div{container-type:inline-size;min-width:0}
+#mobility-projects-title{font-size:clamp(1rem,5.5vw,2.3rem);font-size:clamp(1rem,6.45cqi,2.55rem);line-height:1.35;letter-spacing:-.035em}
+#mobility-projects-title .rmp-title-ja,#mobility-projects-title .rmp-title-en{white-space:nowrap}
+#mobility-projects-title .rmp-title-en{font-size:clamp(.75rem,3.55vw,1.25rem);font-size:clamp(.75rem,4.6cqi,1.3rem);line-height:1.55;letter-spacing:0;display:inline-block}
